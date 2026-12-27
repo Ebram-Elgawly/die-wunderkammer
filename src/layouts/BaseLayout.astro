@@ -3,8 +3,12 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
-interface Props { title:string; description:string; noIndex?:boolean; ogImage?:string }
-const {title,description,noIndex=site.defaultNoIndex,ogImage='/images/hero/hero-signature-still-life.svg'}=Astro.props;
+interface Props { title:string; description:string; noIndex?:boolean; ogImage?:string; ogImageAlt?:string; preloadImage?:string }
+const {title,description,noIndex=site.defaultNoIndex,ogImage='/images/hero/hero-signature-still-life.svg',ogImageAlt='Blumenarrangement der Wunderkammer in Ravensburg (KI-generiertes Konzeptbild)',preloadImage}=Astro.props;
+// Canonical/absolute OG URLs only once the final domain is confirmed and
+// set as `site` in astro.config.mjs (launch step, see LAUNCH-READINESS).
+const canonical=Astro.site?new URL(Astro.url.pathname,Astro.site):null;
+const ogImageUrl=Astro.site?new URL(ogImage,Astro.site):ogImage;
 const pageTitle=title.includes(site.name)?title:`${title} | ${site.name}`;
 const pageSlug=Astro.url.pathname.replace(/^\/|\/$/g,'')||'home';
 ---
@@ -15,7 +19,11 @@ const pageSlug=Astro.url.pathname.replace(/^\/|\/$/g,'')||'home';
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 58V30a18 18 0 0 1 36 0v28' fill='none' stroke='%232f4034' stroke-width='5'/%3E%3Ccircle cx='32' cy='42' r='7' fill='%239c4221'/%3E%3C/svg%3E" />
 <title>{pageTitle}</title><meta name="description" content={description} />
 {noIndex && <meta name="robots" content="noindex, nofollow" />}
-<meta property="og:type" content="website" /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} /><meta property="og:image" content={ogImage} /><meta property="og:locale" content="de_DE" /><meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#1c2a21" />
+{canonical && <link rel="canonical" href={canonical} />}
+{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+<meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} /><meta property="og:image" content={ogImageUrl} /><meta property="og:image:alt" content={ogImageAlt} /><meta property="og:locale" content="de_DE" />{canonical && <meta property="og:url" content={canonical} />}
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={pageTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImageUrl} /><meta name="twitter:image:alt" content={ogImageAlt} />
 <script is:inline>document.documentElement.classList.add("js");setTimeout(function(){if(!document.documentElement.classList.contains("motion-ready"))document.documentElement.classList.remove("js")},1500);</script>
 </head>
 <body data-page={pageSlug}>

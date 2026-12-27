@@ -776,3 +776,46 @@ legal demo warnings unchanged, no copy/business data changed.
   `docs/MOTION-DESIGN.md` (new), `ROADMAP.md`.
 - **Creative Experience: Completed / Abgeschlossen.** Phase 8 not
   started; next step only after review by the project owner.
+
+## 20. Phase 8 — Ergebnis (27.12.2026)
+
+- Umfassender Audit (SEO, Indexierungs-Schutz, Bilder, Performance,
+  Accessibility, Responsive, Security, Links, Legal-Demo-Schutz)
+  ohne Redesign; Bericht: `docs/PHASE-8-AUDIT-REPORT.md`,
+  Launch-Checkliste: `docs/LAUNCH-READINESS-CHECKLIST.md`.
+- Wichtigster Fund behoben: `robots.txt` (`Disallow: /`) verdeckte
+  die `noindex`-Direktiven; jetzt `Allow: /` + Meta-`noindex` +
+  `X-Robots-Tag: noindex, nofollow` (`public/_headers` neu, inkl.
+  CSP, `nosniff`, Referrer-/Permissions-Policy, Frame-Schutz,
+  Cache-Regeln). Demo bleibt nicht indexierbar.
+- Weitere Fixes: Homepage-Bilder mit `width`/`height`, Hero-
+  Priorisierung (Hauptbild Preload/`high`, Arch-Bild `low`),
+  Home-Meta 185 → 140 Zeichen, OG/Twitter/`theme-color` ergänzt,
+  Canonical/absolute OG-URLs verdrahtet (aktiv erst mit bestätigter
+  Domain als `site`), gestylte 404-Seite. Kein Schema/keine Sitemap
+  vor verifizierten Betreiberdaten/Domain.
+- Tests: `npm ci`, `npm run check` 0/0/0, `npm run build` (11
+  Seiten), Wrangler Dry Run erfolgreich. Playwright: 10 Routen ×
+  320/375/390/430/768/1024/1280/1440 px Overflow 0, Console 0,
+  interne Links alle 200, Skip-Link/Tastatur und Reduced Motion
+  geprüft. axe WCAG 2.2 AA: 0 Verstöße nach Animations-Settle
+  (ein transienter Kontrast-Fund während Reveal dokumentiert).
+- Lighthouse (Lab, Homepage): mobil vorher/nachher Performance
+  99/99, Accessibility 100, Best Practices 100, SEO 66
+  (beabsichtigtes `noindex`), LCP 1,1 s, CLS 0, TBT 140 → 130 ms.
+  Desktop vorher 93, nachher 74–83 bei stabilem LCP 1,1–1,2 s/CLS 0
+  (TBT-Streuung der geteilten Ausführungs-CPU, kein belegter
+  Rückschritt). INP ohne Felddaten nicht verifiziert.
+- Security: keine Secrets/Tracker/Cookies/externen Skripte;
+  `npm audit` umgebungsbedingt 403, OSV-Ersatzprüfung: nur
+  `css-what`/`domutils` transitiv zur Build-Zeit verwundbar
+  (kein Besuchercode), kein Force-Fix.
+- Geändert: `public/robots.txt`, `public/_headers` (neu),
+  `src/layouts/BaseLayout.astro`, `src/components/ImageFrame.astro`,
+  `src/pages/index.astro`, `src/pages/404.astro`,
+  `docs/PHASE-8-AUDIT-REPORT.md` (neu),
+  `docs/LAUNCH-READINESS-CHECKLIST.md` (neu), `ROADMAP.md`.
+- **Phase 8: Completed / Abgeschlossen.** Technisch bereit für
+  Inhaber-Review als Demo; öffentlicher Launch bleibt durch
+  Betreiber-/Rechts-/Bildrechte-/Domain-Punkte blockiert
+  (`docs/LAUNCH-READINESS-CHECKLIST.md`). Phase 9 nicht begonnen.

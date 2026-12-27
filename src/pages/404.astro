@@ -1,11 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
 ---
-
-<BaseLayout
-  title="Seite nicht gefunden"
-  description="Die angeforderte Seite wurde nicht gefunden."
->
-  <h1>Seite nicht gefunden</h1>
-  <p><a href="/">Zur Startseite</a></p>
+<BaseLayout title="Seite nicht gefunden" description="Die angeforderte Seite wurde in der Wunderkammer nicht gefunden.">
+  <section class="nf"><Container>
+    <p class="eyebrow">404</p>
+    <h1>Dieses Fundstück gibt es hier nicht.</h1>
+    <p>Die angeforderte Seite wurde nicht gefunden. Vielleicht wurde sie verschoben – oder sie wartet noch darauf, entdeckt zu werden.</p>
+    <div class="actions"><Button href="/" variant="accent">Zur Startseite</Button><Button href="/kontakt/" variant="secondary">Kontakt aufnehmen</Button></div>
+  </Container></section>
 </BaseLayout>
+<style>
+.nf{padding-block:clamp(3rem,8vw,6rem)}
+.eyebrow{font:700 var(--text-xs)/1.4 var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-clay)}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.02;margin:var(--space-4) 0}
+p{max-width:38rem}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+</style>

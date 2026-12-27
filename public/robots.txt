@@ -1,4 +1,6 @@
-# Unapproved demo: keep out of search indexes until the owner confirms
-# facts, image rights and legal pages (see ROADMAP.md).
+# Unapproved demo. Crawling is allowed so search engines can read the
+# noindex directives (meta robots + X-Robots-Tag in public/_headers).
+# A blanket Disallow would hide those directives. Do not remove the
+# noindex protection without explicit owner approval (ROADMAP.md).
 User-agent: *
-Disallow: /
+Allow: /
