@@ -22,12 +22,12 @@ export const site = {
 
 export const navItems = [
   { path: '/', label: 'Home' },
-  { path: '/#blumen', label: 'Blumen' },
-  { path: '/#hochzeit', label: 'Hochzeit' },
-  { path: '/#trauer', label: 'Trauer' },
-  { path: '/#events', label: 'Events' },
-  { path: '/#accessoires', label: 'Accessoires' },
-  { path: '/#ueber-uns', label: 'Über uns' },
+  { path: '/blumen-und-straeusse/', label: 'Blumen' },
+  { path: '/hochzeitsfloristik/', label: 'Hochzeit' },
+  { path: '/trauerfloristik/', label: 'Trauer' },
+  { path: '/eventfloristik/', label: 'Events' },
+  { path: '/pflanzen-und-accessoires/', label: 'Accessoires' },
+  { path: '/ueber-uns/', label: 'Über uns' },
 ] as const;
 
 export interface PlannedRoute {

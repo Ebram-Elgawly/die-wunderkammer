@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+<BaseLayout title="Eventfloristik in Ravensburg" description="Eventfloristik in Ravensburg: florale Installationen und Tischgestaltung, die Veranstaltungen eine eigene Stimmung geben. Die Wunderkammer." ogImage="/images/events/event-table-installation.svg">
+<section class="hero"><Container width="wide">
+<Breadcrumbs items={[{label:'Home',href:'/'},{label:'Eventfloristik'}]} />
+<div class="hero-text">
+<p class="eyebrow">Eventfloristik · Ravensburg</p>
+<h1>Blumen, die einen <em>Raum verändern.</em></h1>
+<p class="lead">Ob festliche Tafel oder besonderer Anlass: Floristik entscheidet mit darüber, wie sich ein Raum anfühlt. Die Wunderkammer gestaltet florale Szenen mit Charakter — kuratiert wie eine kleine Ausstellung, nicht dekoriert nach Schema.</p>
+<Button href="/kontakt/" variant="accent">Eventanfrage senden</Button>
+</div>
+<ImageFrame class="hero-img" src="/images/events/event-table-installation.svg" alt="Lange Event-Tischinstallation mit floralen Arrangements in Keramikgefäßen und Kerzen" ratio="wide" width={1600} height={1000} eager />
+</Container></section>
+
+<section class="tafeln"><Container width="wide"><div class="tafeln-grid">
+<div>
+<p class="eyebrow">Tafeln und Installationen</p>
+<h2>Eine lange Tafel wird zur Landschaft.</h2>
+<p>Arrangements unterschiedlicher Höhe, Keramik, Leinen und Kerzenlicht: Eine lange Tafel wird zur Landschaft, an der man gern sitzt. Wir stimmen Farben und Materialien auf Raum und Anlass ab — und klären ehrlich, was machbar ist.</p>
+</div>
+<div class="facts">
+<h3>Was wir gemeinsam klären</h3>
+<ul>
+<li>Anlass und Stimmung Ihrer Veranstaltung</li>
+<li>Ort, Raum und Licht</li>
+<li>Farben, Materialien und florale Sprache</li>
+<li>Umfang — vom einzelnen Exponat bis zur Tafel</li>
+</ul>
+</div>
+</div></Container></section>
+
+<section class="detail"><Container width="wide"><div class="detail-grid">
+<ImageFrame src="/images/events/event-place-setting.svg" alt="Gedeck aus Keramik und Messing mit Leinenserviette und kleinem Blumenarrangement" ratio="editorial" width={1600} height={1067} />
+<div>
+<p class="eyebrow">Das Detail am Platz</p>
+<h2>Die Details bleiben in Erinnerung.</h2>
+<p>Ein kleines florales Exponat an jedem Gedeck, ein Zweig auf der Serviette: Die Details sind es, an die sich Gäste erinnern. Wir denken vom großen Bild bis zum einzelnen Platz.</p>
+<h3>Ihre Veranstaltung</h3>
+<p>Erzählen Sie uns von Anlass, Ort und Stimmung. Gemeinsam entwickeln wir eine florale Sprache für Ihren Tag.</p>
+<p class="links"><TextLink href="/hochzeitsfloristik/">Hochzeitsfloristik ansehen</TextLink> · <TextLink href="/blumen-und-straeusse/">Blumen &amp; Sträuße ansehen</TextLink></p>
+</div>
+</div></Container></section>
+
+<ContactCTA title="Welche Stimmung soll Ihr Raum haben?" text="Erzählen Sie uns von Anlass, Ort und Gästen — wir entwickeln eine florale Sprache für Ihre Veranstaltung." primaryLabel="Eventanfrage senden" />
+</BaseLayout>
+<style>
+.hero{background:var(--color-deep);color:var(--color-ivory);padding-block:var(--space-6) var(--space-section)}
+.hero :global(nav),.hero :global(nav a),.hero :global(nav span){color:var(--color-sage)}
+.hero-text{max-width:52rem;margin:var(--space-7) 0}
+.eyebrow{font:700 var(--text-xs)/1.4 var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-clay)}
+.hero .eyebrow{color:var(--color-dusty-rose)}
+h1{font-size:clamp(2.6rem,6vw,5.4rem);line-height:.98;margin:var(--space-4) 0;color:var(--color-ivory)}
+h1 em{color:var(--color-dusty-rose);font-weight:500}
+.lead{font-size:var(--text-lg);color:var(--color-sage);max-width:42rem}
+.hero-text :global(.button){margin-top:var(--space-5)}
+.tafeln,.detail{padding-block:var(--space-section)}
+.tafeln-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.05;margin:var(--space-3) 0 var(--space-4)}
+h3{font-size:var(--text-xl);margin:var(--space-6) 0 var(--space-2)}
+.tafeln p,.detail p{font-size:var(--text-lg);color:var(--color-text-muted)}
+.facts{background:var(--color-bg-soft);border-radius:var(--radius-lg);padding:var(--space-6)}
+.facts h3{margin-top:0}
+.facts ul{margin:0;padding-left:1.2rem;color:var(--color-text-muted);font-size:var(--text-lg)}
+.facts li{margin-block:var(--space-2)}
+.detail{background:var(--color-paper)}
+.detail-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.links{margin-top:var(--space-5)}
+@media(max-width:64rem){.tafeln-grid,.detail-grid{grid-template-columns:1fr}}
+</style>

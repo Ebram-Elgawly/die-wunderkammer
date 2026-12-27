@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import TextLink from '../components/TextLink.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../data/site';
+const anliegen=[
+{title:'Blumen',href:'/blumen-und-straeusse/',text:'Anlass, Wunschfarben und Termin — mehr brauchen wir für den Anfang nicht.'},
+{title:'Hochzeit',href:'/hochzeitsfloristik/',text:'Datum, Ort und Ihre Stil-Ideen helfen uns, Ihr Bild zu verstehen.'},
+{title:'Event',href:'/eventfloristik/',text:'Anlass, Ort, Gästezahl und die Stimmung, die Sie sich wünschen.'},
+{title:'Trauer',href:'/trauerfloristik/',text:'Nehmen Sie sich Zeit. Wir hören zu und finden gemeinsam die richtige Form.'}];
+const route='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Die Wunderkammer, '+site.address);
+---
+<BaseLayout title="Kontakt & Anfahrt | Die Wunderkammer Ravensburg" description="Die Wunderkammer, Roßbachstraße 1, 88212 Ravensburg: Adresse, Anfahrt und Kontakt für Blumen, Hochzeiten, Events und Trauerfloristik." ogImage="/images/hero/hero-arch-portrait.svg">
+<section class="hero"><Container width="wide">
+<Breadcrumbs items={[{label:'Home',href:'/'},{label:'Kontakt'}]} />
+<div class="hero-grid">
+<div>
+<p class="eyebrow">Kontakt · Ravensburg</p>
+<h1>Wir freuen uns <em>auf Sie.</em></h1>
+<p class="lead">Ob Blumenwunsch, Hochzeit, Veranstaltung oder ein stiller Gruß: Kommen Sie vorbei oder sprechen Sie uns persönlich an — wir nehmen uns Zeit für Ihr Anliegen.</p>
+<div class="address-card">
+<h2>Adresse und Anfahrt</h2>
+<address><strong>Die Wunderkammer</strong><br />Roßbachstraße 1<br />88212 Ravensburg</address>
+<p><TextLink href={route} external>Route planen</TextLink></p>
+<p class="demo">Demo-Hinweis: Telefon, E-Mail und Öffnungszeiten werden vor der Veröffentlichung vom Geschäft bestätigt und dann hier ergänzt.</p>
+</div>
+</div>
+<ImageFrame class="arch" src="/images/hero/hero-arch-portrait.svg" alt="Blumenarrangement in dunkelgrünem Keramikgefäß vor einem bogenförmigen Schatten auf heller Wand" ratio="portrait" shape="arch" width={1280} height={1600} eager />
+</div>
+</Container></section>
+
+<section class="anliegen"><Container width="wide">
+<p class="eyebrow">Ihr Anliegen</p>
+<h2>Damit wir uns gut vorbereiten können</h2>
+<p class="intro">Ein paar Angaben genügen für den Anfang. Alles Weitere besprechen wir in Ruhe persönlich.</p>
+<div class="grid">
+{anliegen.map(a=><article><h3>{a.title}</h3><p>{a.text}</p><TextLink href={a.href}>{a.title} ansehen</TextLink></article>)}
+</div>
+<p class="more">Noch unsicher, wo Sie anfangen? <TextLink href="/ueber-uns/">Lernen Sie die Wunderkammer kennen</TextLink> oder <TextLink href="/pflanzen-und-accessoires/">stöbern Sie bei Pflanzen &amp; Accessoires</TextLink>.</p>
+</Container></section>
+</BaseLayout>
+<style>
+.hero{padding-block:var(--space-6) var(--space-section)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .75fr;gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:var(--space-6)}
+.eyebrow{font:700 var(--text-xs)/1.4 var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-clay)}
+h1{font-size:clamp(2.6rem,5.6vw,5rem);line-height:.98;margin:var(--space-4) 0}
+h1 em{color:var(--color-clay);font-weight:500}
+.lead{font-size:var(--text-lg);color:var(--color-text-muted);max-width:38rem}
+.address-card{background:var(--color-paper);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:var(--space-6);margin-top:var(--space-6);max-width:34rem}
+.address-card h2{font-size:var(--text-xl);margin:0 0 var(--space-3)}
+address{font-style:normal;font-size:var(--text-lg);line-height:1.6}
+.demo{font-size:var(--text-sm);color:var(--color-text-muted);border-top:1px solid var(--color-border);padding-top:var(--space-3)}
+.arch{max-width:30rem;justify-self:end;width:100%}
+.anliegen{background:var(--color-bg-soft);padding-block:var(--space-section)}
+h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.05;margin:var(--space-3) 0 var(--space-4)}
+.intro{font-size:var(--text-lg);color:var(--color-text-muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--grid-gap);margin-top:var(--space-7)}
+.grid article{background:var(--color-paper);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-sm)}
+.grid h3{font-size:var(--text-xl);margin:0 0 var(--space-2)}
+.grid p{color:var(--color-text-muted)}
+.more{margin-top:var(--space-6);font-size:var(--text-lg);color:var(--color-text-muted)}
+@media(max-width:64rem){.hero-grid{grid-template-columns:1fr}.arch{justify-self:start}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:36rem){.grid{grid-template-columns:1fr}}
+</style>

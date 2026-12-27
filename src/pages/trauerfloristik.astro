@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import TextLink from '../components/TextLink.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout title="Trauerfloristik in Ravensburg" description="Trauerfloristik in Ravensburg: ruhige, würdevolle Arrangements und persönliche Beratung in schweren Zeiten. Die Wunderkammer." ogImage="/images/sympathy/quiet-arrangement-stone.svg">
+<section class="hero"><Container width="narrow">
+<Breadcrumbs items={[{label:'Home',href:'/'},{label:'Trauerfloristik'}]} />
+<div class="hero-text">
+<p class="eyebrow">Trauerfloristik · Ravensburg</p>
+<h1>Wenn Worte fehlen, <em>sprechen Blumen.</em></h1>
+<p class="lead">In Zeiten des Abschieds fällt vieles schwer — auch die Entscheidung, welche Blumen passen. Wir gestalten ruhige Arrangements, die Würde und Trost ausstrahlen, und nehmen uns Zeit für Ihre Wünsche. Ohne Eile und ohne Verkaufsdruck.</p>
+</div>
+</Container></section>
+
+<section class="quiet"><Container><div class="quiet-grid">
+<div>
+<h2>Ruhige Arrangements</h2>
+<p>Cremefarbene Blüten, Salbeigrün, matte Gefäße: Unsere Trauerfloristik ist bewusst zurückhaltend. Sie soll nicht beeindrucken, sondern begleiten — als stiller Gruß, als Zeichen der Verbundenheit, als letzter Dank.</p>
+<h2 class="second">Persönlich beraten</h2>
+<p>Sie müssen nicht wissen, was „üblich“ ist. Erzählen Sie uns, für wen die Blumen sind — wir finden gemeinsam eine Form, die sich richtig anfühlt.</p>
+</div>
+<ImageFrame class="arch" src="/images/sympathy/quiet-arrangement-stone.svg" alt="Ruhiges Arrangement aus cremefarbenen Blumen und Salbeigrün in einem matten Steingefäß" ratio="portrait" shape="arch" width={1280} height={1600} eager />
+</div></Container></section>
+
+<section class="single"><Container width="narrow">
+<ImageFrame src="/images/sympathy/single-stem-vase.svg" alt="Einzelne cremefarbene Blüte mit grünem Zweig in einer schmalen Keramikvase" ratio="wide" width={1600} height={1000} />
+<h2>Eine einzelne Blüte</h2>
+<p>Manchmal ist weniger das Richtige: eine einzelne Blüte, ein Zweig, ein ruhiges Gefäß. Auch dafür sind wir da.</p>
+<p class="contact">Wenn Sie bereit sind: <TextLink href="/kontakt/">In Ruhe Kontakt aufnehmen</TextLink></p>
+<p class="about">Mehr über unsere Haltung lesen Sie <TextLink href="/ueber-uns/">über die Wunderkammer</TextLink>.</p>
+</Container></section>
+</BaseLayout>
+<style>
+.hero{padding-block:var(--space-6) var(--space-section)}
+.hero-text{max-width:42rem;margin-top:var(--space-7)}
+.eyebrow{font:700 var(--text-xs)/1.4 var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-botanical)}
+h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02;margin:var(--space-4) 0}
+h1 em{font-weight:500;color:var(--color-botanical)}
+.lead{font-size:var(--text-lg);color:var(--color-text-muted)}
+.quiet{background:var(--color-bg-soft);padding-block:var(--space-section)}
+.quiet-grid{display:grid;grid-template-columns:1fr .8fr;gap:clamp(2rem,7vw,7rem);align-items:center}
+h2{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;margin:0 0 var(--space-4)}
+h2.second{margin-top:var(--space-7)}
+.quiet p,.single p{font-size:var(--text-lg);color:var(--color-text-muted)}
+.arch{max-width:32rem;justify-self:end;width:100%}
+.single{padding-block:var(--space-section);text-align:center}
+.single h2{margin-top:var(--space-7)}
+.single p{margin-inline:auto}
+.contact{margin-top:var(--space-6)}
+.about{font-size:var(--text-base)!important}
+@media(max-width:64rem){.quiet-grid{grid-template-columns:1fr}.arch{justify-self:start}}
+</style>

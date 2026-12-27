@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+<BaseLayout title="Pflanzen, Wohnaccessoires & Geschenke in Ravensburg" description="Pflanzen, Vasen, Wohnaccessoires und Geschenkideen in Ravensburg: ausgewählte Stücke zum Entdecken in der Wunderkammer." ogImage="/images/plants-accessories/vase-collection.svg">
+<section class="hero"><Container width="wide">
+<Breadcrumbs items={[{label:'Home',href:'/'},{label:'Pflanzen & Accessoires'}]} />
+<div class="hero-grid">
+<div>
+<p class="eyebrow">Pflanzen &amp; Accessoires · Ravensburg</p>
+<h1>Zum Entdecken, Behalten, <em>Verschenken.</em></h1>
+<p class="lead">Die Wunderkammer ist auch ein Ort für alles, was ein Zuhause schöner macht: Pflanzen mit Präsenz, Vasen wie Skulpturen, kleine Dinge mit Geschichte. Die Auswahl wechselt — wer stöbert, findet.</p>
+<Button href="/kontakt/" variant="accent">Im Geschäft vorbeischauen</Button>
+</div>
+<div class="mosaic">
+<ImageFrame class="m-plant" src="/images/plants-accessories/plant-terracotta-plinth.svg" alt="Zimmerpflanze mit großen dunkelgrünen Blättern in einem Terracottatopf neben Keramikobjekten" ratio="portrait" shape="arch" width={1280} height={1600} eager />
+<ImageFrame class="m-vase" src="/images/plants-accessories/vase-collection.svg" alt="Sammlung ungewöhnlicher Keramikvasen in Grün, Ton und Creme mit einer Dahlie" ratio="square" width={1600} height={1600} eager />
+</div>
+</div>
+</Container></section>
+
+<section class="pieces"><Container width="wide">
+<div class="pieces-grid">
+<article>
+<p class="eyebrow">Pflanzen mit Charakter</p>
+<h2>Lebendige Mitbewohner.</h2>
+<p>Grün verändert einen Raum wie kaum etwas sonst. Bei uns finden Sie Pflanzen, die mehr sind als Dekoration: ausgewählt nach Form und Ausdruck, für Fensterbank, Tisch und Lieblingsecke.</p>
+</article>
+<article>
+<p class="eyebrow">Vasen und Wohnaccessoires</p>
+<h2>Gefäße, die auch ohne Blumen wirken.</h2>
+<p>Ein Gefäß ist nie nur Behälter. Unsere Vasen und Wohnaccessoires sind Stücke in Grün, Ton und Creme — ungewöhnlich geformt und bewusst kombiniert, wie Exponate einer kleinen Sammlung.</p>
+</article>
+</div>
+</Container></section>
+
+<section class="gift"><Container width="wide"><div class="gift-grid">
+<ImageFrame src="/images/plants-accessories/gift-still-life.svg" alt="Kuratiertes Stillleben mit unbeschrifteter Teedose, Keramiktassen, Kerze, Notizbuch und kleiner Pflanze" ratio="editorial" width={1600} height={1067} />
+<div>
+<p class="eyebrow">Geschenkideen</p>
+<h2>Für Menschen, die schon alles haben.</h2>
+<p>Ein kuratiertes Stillleben aus Keramik, kleinen Aufmerksamkeiten und einer Pflanze sagt mehr als ein Gutschein. Stöbern Sie in Ruhe — die Auswahl wechselt, und genau das macht den Reiz aus. Was gerade da ist, entdecken Sie am besten im Geschäft.</p>
+<p class="links"><TextLink href="/blumen-und-straeusse/">Dazu einen Strauß gestalten lassen</TextLink> · <TextLink href="/ueber-uns/">Warum „Wunderkammer“?</TextLink></p>
+</div>
+</div></Container></section>
+
+<ContactCTA title="Kommen Sie stöbern." text="Sie finden uns in der Roßbachstraße 1 in 88212 Ravensburg. Schauen Sie vorbei und lassen Sie sich überraschen." primaryLabel="Kontakt & Anfahrt" />
+</BaseLayout>
+<style>
+.hero{padding-block:var(--space-6) var(--space-section)}
+.hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(2rem,5vw,5rem);align-items:center;margin-top:var(--space-6)}
+.eyebrow{font:700 var(--text-xs)/1.4 var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-clay)}
+h1{font-size:clamp(2.5rem,5.4vw,4.9rem);line-height:1;margin:var(--space-4) 0}
+h1 em{color:var(--color-clay);font-weight:500}
+.lead{font-size:var(--text-lg);color:var(--color-text-muted);max-width:36rem}
+.hero-grid :global(.button){margin-top:var(--space-5)}
+.mosaic{display:grid;grid-template-columns:.82fr 1fr;gap:var(--grid-gap);align-items:end}
+.m-vase{margin-bottom:12%}
+.pieces{background:var(--color-bg-soft);padding-block:var(--space-section)}
+.pieces-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}
+h2{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;margin:var(--space-3) 0 var(--space-4)}
+.pieces p,.gift p{font-size:var(--text-lg);color:var(--color-text-muted)}
+.gift{padding-block:var(--space-section)}
+.gift-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.links{margin-top:var(--space-5)}
+@media(max-width:64rem){.hero-grid,.pieces-grid,.gift-grid{grid-template-columns:1fr}}
+@media(max-width:30rem){.mosaic{grid-template-columns:1fr 1fr;gap:var(--space-3)}}
+</style>

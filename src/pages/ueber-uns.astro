@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+const areas=[
+['Blumen & Sträuße','/blumen-und-straeusse/'],['Hochzeitsfloristik','/hochzeitsfloristik/'],['Trauerfloristik','/trauerfloristik/'],['Eventfloristik','/eventfloristik/'],['Pflanzen & Accessoires','/pflanzen-und-accessoires/']];
+---
+<BaseLayout title="Über uns | Die Wunderkammer Ravensburg" description="Die Wunderkammer in Ravensburg: Floristik, Pflanzen und ausgewählte Stücke zum Entdecken. Unsere Haltung, unsere Auswahl, unsere Idee." ogImage="/images/atmosphere/material-flat-lay.svg">
+<section class="hero"><Container width="wide">
+<Breadcrumbs items={[{label:'Home',href:'/'},{label:'Über uns'}]} />
+<p class="eyebrow">Über uns · Ravensburg</p>
+<h1>Eine Kammer für das <em>Schöne und Seltene.</em></h1>
+<p class="lead">Der Name ist Programm. Wunderkammern waren früher Räume, in denen das Seltene, Schöne und Überraschende aus aller Welt zusammenkam. Genau dieses Gefühl wollen wir in Ravensburg schaffen — mit Blumen, Pflanzen und Dingen, die man nicht überall findet.</p>
+<p class="claim">„Jedes Stück ein Fundstück.“</p>
+</Container></section>
+
+<section class="haltung"><Container width="wide"><div class="haltung-grid">
+<ImageFrame src="/images/atmosphere/material-flat-lay.svg" alt="Flach arrangierte Materialien aus Leinen, Stein, Keramik und Messing mit Blättern und Beeren" ratio="portrait" width={1280} height={1600} eager />
+<div>
+<p class="eyebrow">Unsere Haltung</p>
+<h2>Auswahl statt Überfluss.</h2>
+<p>Wir glauben an Stücke mit Handschrift statt Ware von der Stange. An Beratung, die zuhört, statt zu verkaufen. Und an den Moment, in dem jemand etwas entdeckt, das genau zu ihm passt — das ist der eigentliche Zauber der Wunderkammer.</p>
+<ul class="values">
+<li><strong>Ausgewählt</strong><span>Nichts steht zufällig hier.</span></li>
+<li><strong>Persönlich</strong><span>Wir gestalten für Menschen, nicht für Kataloge.</span></li>
+<li><strong>Überraschend</strong><span>Die Auswahl wechselt — Stöbern lohnt sich.</span></li>
+</ul>
+</div>
+</div></Container></section>
+
+<section class="mix"><Container>
+<p class="eyebrow">Floristik und Lifestyle, gleichberechtigt</p>
+<h2>Aus einem Einkauf wird ein kleiner Ausflug.</h2>
+<p class="mix-text">Bei uns stehen Sträuße neben Keramik, Pflanzen neben Textilien, Geschenke neben Alltagsdingen. Diese Mischung ist kein Zufall: Sie macht aus einem Blumenladen einen Ort, an den man gern zurückkehrt.</p>
+<nav aria-label="Bereiche der Wunderkammer"><ul class="area-links">
+{areas.map(([label,href])=><li><a href={href}>{label}<span aria-hidden="true"> →</span></a></li>)}
+</ul></nav>
+</Container></section>
+
+<section class="visit"><Container width="wide">
+<ImageFrame src="/images/atmosphere/botanical-shadow-divider.svg" alt="Botanische Schatten auf warmer, heller Putzfläche neben einem Tongefäß mit Blättern" ratio="wide" width={1600} height={1000} />
+<div class="visit-text">
+<h2>Persönlich in Ravensburg</h2>
+<p>Sie finden uns in der Roßbachstraße 1 in Ravensburg. Kommen Sie vorbei, stöbern Sie in Ruhe und sprechen Sie uns an — ob für einen Strauß, eine Hochzeit oder einfach aus Neugier.</p>
+<div class="actions"><Button href="/kontakt/" variant="accent">Kontakt aufnehmen</Button><Button href="/" variant="secondary">Bereiche entdecken</Button></div>
+</div>
+</Container></section>
+</BaseLayout>
+<style>
+.hero{padding-block:var(--space-6) var(--space-section)}
+.eyebrow{font:700 var(--text-xs)/1.4 var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-clay);margin-top:var(--space-6)}
+h1{font-size:clamp(2.7rem,6.4vw,5.8rem);line-height:.98;margin:var(--space-4) 0;max-width:14ch}
+h1 em{color:var(--color-clay);font-weight:500}
+.lead{font-size:var(--text-lg);color:var(--color-text-muted);max-width:44rem}
+.claim{font:italic 500 clamp(1.5rem,3vw,2.4rem)/1.25 var(--font-display);color:var(--color-botanical);margin-top:var(--space-6)}
+.haltung{background:var(--color-deep);color:var(--color-ivory);padding-block:var(--space-section)}
+.haltung .eyebrow{color:var(--color-dusty-rose);margin-top:0}
+.haltung-grid{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+h2{font-size:clamp(2rem,3.8vw,3.4rem);line-height:1.05;margin:var(--space-3) 0 var(--space-4)}
+.haltung h2{color:var(--color-ivory)}
+.haltung p{font-size:var(--text-lg);color:var(--color-sage)}
+.values{margin:var(--space-7) 0 0;padding:0;list-style:none}
+.values li{display:grid;grid-template-columns:10rem 1fr;gap:var(--space-4);padding-block:var(--space-4);border-top:1px solid rgb(247 243 236/.2)}
+.values strong{font:italic 500 var(--text-xl)/1.2 var(--font-display);color:var(--color-dusty-rose)}
+.values span{color:var(--color-sage)}
+.mix{padding-block:var(--space-section)}
+.mix .eyebrow{margin-top:0}
+.mix-text{font-size:var(--text-lg);color:var(--color-text-muted);max-width:46rem}
+.area-links{margin:var(--space-7) 0 0;padding:0;list-style:none}
+.area-links li{border-top:1px solid var(--color-border)}
+.area-links a{display:flex;align-items:center;min-height:3.75rem;font:500 clamp(1.4rem,3vw,2rem)/1.15 var(--font-display);color:var(--color-deep);text-decoration:none}
+.area-links a:hover{color:var(--color-clay);text-decoration:underline;text-underline-offset:.15em}
+.visit{padding-bottom:var(--space-section)}
+.visit-text{max-width:44rem;margin:var(--space-7) auto 0;text-align:center}
+.visit-text p{font-size:var(--text-lg);color:var(--color-text-muted);margin-inline:auto}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:center;margin-top:var(--space-5)}
+@media(max-width:64rem){.haltung-grid{grid-template-columns:1fr}}
+@media(max-width:30rem){.values li{grid-template-columns:1fr;gap:var(--space-1)}}
+</style>

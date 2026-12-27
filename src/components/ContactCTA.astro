@@ -1,9 +1,9 @@
 ---
 import Button from './Button.astro'; import Container from './Container.astro';
-interface Props { title?:string; text?:string }
-const {title='Ein Stück für einen besonderen Moment?',text='Erzählen Sie uns von Ihrer Idee — wir freuen uns auf Ihre Anfrage.'}=Astro.props;
+interface Props { title?:string; text?:string; primaryHref?:string; primaryLabel?:string; secondaryHref?:string; secondaryLabel?:string }
+const {title='Ein Stück für einen besonderen Moment?',text='Erzählen Sie uns von Ihrer Idee — wir freuen uns auf Ihre Anfrage.',primaryHref='/kontakt/',primaryLabel='Kontakt aufnehmen',secondaryHref='/ueber-uns/',secondaryLabel='Die Wunderkammer entdecken'}=Astro.props;
 ---
-<section class="cta"><Container><div class="inner"><p class="eyebrow">Kontakt</p><h2>{title}</h2><p>{text}</p><div class="actions"><Button href="/#kontakt" variant="inverse">Kontakt aufnehmen</Button><Button href="/#ueber-uns" variant="secondary">Die Wunderkammer entdecken</Button></div></div></Container></section>
+<section class="cta"><Container><div class="inner"><p class="eyebrow">Kontakt</p><h2>{title}</h2><p>{text}</p><div class="actions"><Button href={primaryHref} variant="inverse">{primaryLabel}</Button><Button href={secondaryHref} variant="secondary">{secondaryLabel}</Button></div></div></Container></section>
 <style>
 .cta{background:var(--color-bg-inverse);color:var(--color-text-inverse);padding-block:var(--space-section)}
 .inner{max-width:46rem}.eyebrow{font:600 var(--text-xs)/var(--leading-ui) var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-dusty-rose)}

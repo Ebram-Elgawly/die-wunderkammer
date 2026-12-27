@@ -324,9 +324,8 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | 2 — KI-Bildproduktion | Abgeschlossen | 16 KI-Bilder, `docs/IMAGE-ASSETS.md`; Cloudflare-Static-Assets-Fix | Phase 3 nach Review |
 | 3 — Inhalte & IA | Abgeschlossen | IA, deutsche Texte, SEO-Strategie, Content-Verification (Docs) | Phase 4 nach Review |
 | 4 — Komponenten | Abgeschlossen | Gemeinsame UI, Header/Footer, A11y/Responsive-Tests | Phase 5 nach Review |
-| 5 — Homepage | Abgeschlossen | Editorial Homepage, Anker-Navigation, A11y/Responsive-Tests | Phase 6 nach Review |
-| 5 — Homepage | Offen | — | Homepage implementieren |
-| 6 — Unterseiten | Offen | — | Sieben Unterseiten |
+| 5 — Homepage | Abgeschlossen | Editorial Homepage, A11y/Responsive-Tests | Phase 6 nach Review |
+| 6 — Unterseiten | Abgeschlossen | Sieben Unterseiten, finale Navigation, A11y/Responsive-Tests aller Seiten | Phase 7 nach Review |
 | 7 — Rechtliche Muster | Offen | — | Demo-Muster und Platzhalter |
 | 8 — SEO / A11y / Performance | Offen | — | Audit und Optimierung |
 | 9 — QA | Offen | — | Browser- und Buildtests |
@@ -615,3 +614,51 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
   nach Dashboard-/Live-Beleg behauptet.
 - **Phase 5: Completed / Abgeschlossen.** Phase 6 nicht begonnen;
   nächster Schritt erst nach Review durch den Projektinhaber.
+
+## 17. Phase 6 — Ergebnis (27.12.2026)
+
+- Sieben Unterseiten mit eigenem visuellen Charakter im selben
+  Designsystem umgesetzt (Texte aus `docs/WEBSITE-CONTENT.md`, Bilder aus
+  der Phase-2-Bibliothek als SVG-Container mit deutschem Alt-Text,
+  Hero-Bilder eager, Rest lazy, Width/Height gegen CLS):
+  - `/blumen-und-straeusse/` — Editorial-Split, Kontrast-Sektion (Sage),
+    Arch-Detailbild.
+  - `/hochzeitsfloristik/` — zentrierter Einstieg, Arch-Brautstrauß,
+    Full-Width-Tischszene, 3-Schritte-Ablauf.
+  - `/trauerfloristik/` — ruhige schmale Spalte, kein Verkaufs-CTA,
+    nur ruhiger Textlink zum Kontakt.
+  - `/eventfloristik/` — dunkler Deep-Green-Hero mit Full-Width-
+    Installation, Klärungs-Liste, Detail-Split.
+  - `/pflanzen-und-accessoires/` — Bild-Mosaik (Arch + Quadrat),
+    Zwei-Spalten-Stücke, Geschenk-Split.
+  - `/ueber-uns/` — große Manifesto-Typografie, dunkle Haltungs-Sektion
+    mit Werten, Bereichs-Index, Atmosphere-Abschluss. Keine erfundene
+    Geschichte, kein Inhaber, kein Team.
+  - `/kontakt/` — Adresse mit externem Routen-Link (kein Embed),
+    Anliegen-Karten je Bereich, sichtbarer Demo-Hinweis. Kein Formular,
+    kein Telefon/E-Mail/Öffnungszeiten/WhatsApp vor Inhaber-Bestätigung.
+- Navigation final: Desktop, Mobile, Footer, ContactCTA und Homepage
+  verlinken die echten Routen (Home, Blumen, Hochzeit, Trauer, Events,
+  Accessoires, Über uns, Kontakt) mit Active State (`aria-current`).
+  Keine Anker-/Placeholder-Links mehr; Impressum/Datenschutz bleiben bis
+  Phase 7 Muster-Text ohne Link (keine Rechtsseiten in Phase 6).
+- SEO je Seite: eindeutiger Title und Meta Description aus Phase 3,
+  genau ein H1, Breadcrumbs, Open-Graph inkl. seitenbezogenem Bild,
+  interne Verlinkung. Kein Schema mit unbestätigten Daten, Canonical erst
+  beim Launch (Domain offen), `noindex, nofollow` bleibt auf allen Seiten.
+- Dokumentationsfehler behoben: Phase 5 stand doppelt im
+  Fortschrittsprotokoll (Abgeschlossen + Offen); jetzt ein korrekter
+  Eintrag. Phase 6 als Abgeschlossen eingetragen.
+- Tests: `npm ci` erfolgreich, `npm run check` 0 Fehler/0 Warnungen/
+  0 Hinweise, `npm run build` erfolgreich (9 Seiten inkl. 404).
+  Playwright/Chromium auf allen 8 Routen × 320/375/390/768/1024/1440 px:
+  Overflow 0, keine Console-Fehler, Bilder geladen mit Alt-Text, ein H1,
+  Active Navigation korrekt. Interne Link-Validierung: alle Ziele 200.
+  axe WCAG 2.2 AA auf allen Seiten: 0 Verletzungen (ein
+  Breadcrumb-Kontrast auf dunklem Event-Hero gefunden und behoben).
+  Screenshots aller Seiten Desktop/Mobil visuell geprüft.
+- Cloudflare Static Assets unverändert; kein SSR/KV/Images-Binding.
+- **Phase 6: Completed / Abgeschlossen.** Phase 7 (rechtliche Muster)
+  nicht begonnen; nächster Schritt erst nach Review durch den
+  Projektinhaber. Offen bleiben alle Inhaber-Bestätigungen aus
+  `docs/CONTENT-VERIFICATION.md`.

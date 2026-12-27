@@ -1,9 +1,9 @@
 ---
-interface Props { src:string; alt:string; ratio?:'portrait'|'editorial'|'wide'|'square'; shape?:'arch'|'rounded'; caption?:string; eager?:boolean; class?:string }
-const {src,alt,ratio='editorial',shape='rounded',caption,eager=false,class:className=''}=Astro.props;
+interface Props { src:string; alt:string; ratio?:'portrait'|'editorial'|'wide'|'square'; shape?:'arch'|'rounded'; caption?:string; eager?:boolean; width?:number; height?:number; class?:string }
+const {src,alt,ratio='editorial',shape='rounded',caption,eager=false,width,height,class:className=''}=Astro.props;
 ---
 <figure class:list={['frame',`frame--${ratio}`,`frame--${shape}`,className]}>
- <img src={src} alt={alt} loading={eager?'eager':'lazy'} decoding="async" />
+ <img src={src} alt={alt} width={width} height={height} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':undefined} decoding="async" />
  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 <style>

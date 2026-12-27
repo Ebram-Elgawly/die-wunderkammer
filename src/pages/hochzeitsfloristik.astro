@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+const steps=[
+{n:'01',title:'Erzählen',text:'Termin, Ort, Farben, Ideen — gern auch mit Bildern, die Ihnen gefallen.'},
+{n:'02',title:'Abstimmen',text:'In einem persönlichen Gespräch klären wir, was möglich ist und was zu Ihnen passt.'},
+{n:'03',title:'Gestalten',text:'Brautstrauß und florale Szenen entstehen passend zu Ihrem Tag — nicht nach Vorlage.'}];
+---
+<BaseLayout title="Hochzeitsfloristik & Brautstrauß in Ravensburg" description="Hochzeitsfloristik in Ravensburg: Brautstrauß und florale Gestaltung, persönlich abgestimmt auf Ihren Tag, Ihre Farben und Ihre Geschichte. Die Wunderkammer." ogImage="/images/wedding/bridal-bouquet-linen.svg">
+<section class="hero"><Container width="narrow">
+<Breadcrumbs items={[{label:'Home',href:'/'},{label:'Hochzeitsfloristik'}]} />
+<div class="hero-text">
+<p class="eyebrow">Hochzeitsfloristik · Ravensburg</p>
+<h1>Ihr Tag. Ihre Blumen. <em>Ihre Geschichte.</em></h1>
+<p class="lead">Keine Hochzeit ist wie die andere — und keine Hochzeitsfloristik sollte es sein. In der Wunderkammer gestalten wir Brautstrauß und florale Szenen, die zu Ihnen passen: zu Ihrem Kleid, Ihren Farben, Ihrem Ort und der Stimmung, die Ihr Tag haben soll.</p>
+<Button href="/kontakt/" variant="accent">Hochzeitsanfrage senden</Button>
+</div>
+</Container></section>
+
+<section class="bouquet"><Container width="wide"><div class="bouquet-grid">
+<ImageFrame class="arch" src="/images/wedding/bridal-bouquet-linen.svg" alt="Cremefarbener Brautstrauß mit dunkelgrünem Laub auf Leinen neben einer Keramikschale" ratio="portrait" shape="arch" width={1280} height={1600} eager />
+<div>
+<p class="eyebrow">Der Brautstrauß</p>
+<h2>Ein Teil von Ihnen, den ganzen Tag.</h2>
+<p>Er begleitet Sie durch den ganzen Tag und bleibt auf jedem Foto. Ob cremefarben und ruhig, farbstark und wild oder reduziert und modern: Wir stimmen Form, Blüten und Laub persönlich mit Ihnen ab, damit der Strauß sich anfühlt wie ein Teil von Ihnen.</p>
+<p class="quote">„Nicht romantisch nach Schema — sondern ehrlich, künstlerisch und Ihres.“</p>
+</div>
+</div></Container></section>
+
+<section class="table"><Container width="wide">
+<ImageFrame src="/images/wedding/wedding-table-runner.svg" alt="Hochzeitstisch mit floralem Läufer, Steinzeug, Leinen und Messingkerzenhaltern" ratio="wide" width={1600} height={1000} />
+<div class="table-text">
+<p class="eyebrow">Florale Gestaltung für Ihre Feier</p>
+<h2>Blumen geben einem Raum Richtung und Wärme.</h2>
+<p>Vom Tischläufer bis zu einzelnen floralen Exponaten: Wir denken Ihre Feier als Gesamtbild — Farben, Materialien und Licht — und gestalten die Floristik passend dazu. Was genau möglich ist, besprechen wir persönlich und ehrlich mit Ihnen.</p>
+</div>
+</Container></section>
+
+<section class="steps"><Container>
+<p class="eyebrow">So beginnen wir</p>
+<h2>In drei Schritten zu Ihren Blumen.</h2>
+<ol>{steps.map(s=><li><span aria-hidden="true">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+<p class="links"><TextLink href="/eventfloristik/">Auch für Veranstaltungen gestalten wir floral</TextLink> · <TextLink href="/blumen-und-straeusse/">Blumen &amp; Sträuße ansehen</TextLink></p>
+</Container></section>
+
+<ContactCTA title="Erzählen Sie uns von Ihrem Tag." text="Termin, Ort, Farben, Ideen: In einem persönlichen Gespräch finden wir heraus, welche Blumen zu Ihrer Geschichte passen." primaryLabel="Hochzeitsanfrage senden" />
+</BaseLayout>
+<style>
+.hero{padding-block:var(--space-6) var(--space-section);text-align:center}
+.hero-text{max-width:46rem;margin:var(--space-7) auto 0}
+.eyebrow{font:700 var(--text-xs)/1.4 var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-berry)}
+h1{font-size:clamp(2.5rem,5.4vw,4.8rem);line-height:1;margin:var(--space-4) 0}
+h1 em{color:var(--color-berry);font-weight:500}
+.lead{font-size:var(--text-lg);color:var(--color-text-muted);margin-inline:auto}
+.hero-text :global(.button){margin-top:var(--space-5)}
+.bouquet{background:var(--color-bg-soft);padding-block:var(--space-section)}
+.bouquet-grid{display:grid;grid-template-columns:.78fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:center}
+.arch{max-width:34rem}
+h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.05;margin:var(--space-3) 0 var(--space-4)}
+.bouquet p,.table p,.steps p{font-size:var(--text-lg);color:var(--color-text-muted)}
+.quote{font:italic 500 clamp(1.3rem,2.2vw,1.8rem)/1.35 var(--font-display);color:var(--color-botanical)!important;margin-top:var(--space-6)}
+.table{padding-block:var(--space-section)}
+.table-text{max-width:46rem;margin:var(--space-7) auto 0;text-align:center}
+.table-text p{margin-inline:auto}
+.steps{padding-bottom:var(--space-section)}
+.steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gap);margin:var(--space-7) 0 0;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--color-berry);padding-top:var(--space-4)}
+.steps span{font:italic 500 2rem/1 var(--font-display);color:var(--color-berry)}
+.steps h3{font-size:var(--text-xl);margin:var(--space-3) 0 var(--space-2)}
+.steps li p{font-size:var(--text-base)}
+.links{margin-top:var(--space-6)}
+@media(max-width:64rem){.bouquet-grid{grid-template-columns:1fr}.arch{margin-inline:auto;width:100%}}
+@media(max-width:48rem){.steps ol{grid-template-columns:1fr}}
+</style>

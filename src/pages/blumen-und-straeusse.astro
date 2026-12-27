@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+<BaseLayout title="Blumen & Sträuße in Ravensburg" description="Blumensträuße und florale Arrangements mit Handschrift in Ravensburg: individuell gestaltet für Anlässe, Geschenke und den Alltag. Die Wunderkammer." ogImage="/images/flowers/bouquet-on-linen.svg">
+<section class="hero"><Container width="wide">
+<Breadcrumbs items={[{label:'Home',href:'/'},{label:'Blumen & Sträuße'}]} />
+<div class="hero-grid">
+<div>
+<p class="eyebrow">Blumen &amp; Sträuße · Ravensburg</p>
+<h1>Blumen mit <em>Handschrift</em></h1>
+<p class="lead">Ein Strauß kann vieles sein: ein Gruß, ein Dankeschön, ein Farbtupfer im Alltag. In der Wunderkammer entstehen Arrangements nicht nach Katalog, sondern nach Gefühl für Farbe, Form und Anlass. Erzählen Sie uns, für wen und wofür — wir gestalten etwas, das passt.</p>
+<div class="actions"><Button href="/kontakt/" variant="accent">Individuelle Anfrage senden</Button><Button href="/pflanzen-und-accessoires/" variant="secondary">Passende Vasen entdecken</Button></div>
+</div>
+<ImageFrame src="/images/flowers/bouquet-on-linen.svg" alt="Locker gebundener Blumenstrauß mit Dahlien und Beeren auf natürlichem Leinen" ratio="editorial" width={1600} height={1067} eager />
+</div>
+</Container></section>
+
+<section class="contrast"><Container width="wide"><div class="contrast-grid">
+<ImageFrame src="/images/flowers/bud-vases-exhibits.svg" alt="Drei schmale Vasen unterschiedlicher Höhe mit einzelnen Blütenstielen" ratio="editorial" width={1600} height={1067} />
+<div>
+<p class="eyebrow">Sträuße und Arrangements</p>
+<h2>Locker gebunden oder skulptural.</h2>
+<p>Farbstark oder ruhig: Unsere Floristik lebt von Kontrasten — Dahlien neben Beeren, zarte Blüten neben dunklem Laub, Keramik neben Leinen. Was gerade Saison hat, bestimmt mit, was entsteht. So ist kein Strauß wie der andere, und genau das ist gewollt.</p>
+<h3>Kleine Gesten, große Wirkung</h3>
+<p>Manchmal braucht es keinen großen Strauß. Eine einzelne Blüte in einer schmalen Vase, drei Stiele wie Exponate auf dem Tisch — kleine florale Gesten verändern einen Raum und sagen oft mehr als viele Worte.</p>
+</div>
+</div></Container></section>
+
+<section class="detail"><Container width="wide"><div class="detail-grid">
+<div>
+<p class="eyebrow">Details, die man spürt</p>
+<h2>Floristik ist Handwerk.</h2>
+<p>Stiele, die man sieht. Blätter, die nicht wegretuschiert werden. Gefäße, die Teil der Komposition sind. Schauen Sie genau hin — die Wunderkammer belohnt den zweiten Blick.</p>
+<h3>Ihr Blumenwunsch</h3>
+<p>Sie haben eine Vorstellung, ein Foto als Inspiration oder nur ein Gefühl? Bringen Sie es mit. Wir beraten Sie persönlich und stimmen Farben, Blüten und Gefäß gemeinsam ab.</p>
+<p class="links"><TextLink href="/hochzeitsfloristik/">Auch für Hochzeiten gestalten wir Blumen</TextLink></p>
+</div>
+<ImageFrame class="detail-img" src="/images/flowers/dahlia-detail.svg" alt="Nahaufnahme von Dahlienblüten, Beeren und dunkelgrünen Blättern über Keramik" ratio="portrait" shape="arch" width={1280} height={1600} />
+</div></Container></section>
+
+<ContactCTA title="Erzählen Sie uns von Ihrem Blumenwunsch." text="Für einen Anlass, als Geschenk oder einfach so: Sprechen Sie uns persönlich an — wir gestalten etwas, das passt." primaryLabel="Individuelle Anfrage senden" />
+</BaseLayout>
+<style>
+.hero{padding-block:var(--space-6) var(--space-section)}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,5vw,5rem);align-items:center;margin-top:var(--space-6)}
+.eyebrow{font:700 var(--text-xs)/1.4 var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-clay)}
+h1{font-size:clamp(2.6rem,5.6vw,5rem);line-height:.98;margin:var(--space-4) 0}
+h1 em{color:var(--color-clay);font-weight:500}
+.lead{font-size:var(--text-lg);color:var(--color-text-muted);max-width:36rem}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
+.contrast{background:var(--color-bg-soft);padding-block:var(--space-section)}
+.contrast-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.05;margin:var(--space-3) 0 var(--space-4)}
+h3{font-size:var(--text-xl);margin:var(--space-6) 0 var(--space-2)}
+.contrast p,.detail p{font-size:var(--text-lg);color:var(--color-text-muted)}
+.detail{padding-block:var(--space-section)}
+.detail-grid{display:grid;grid-template-columns:1fr .72fr;gap:clamp(2rem,7vw,7rem);align-items:center}
+.links{margin-top:var(--space-5)}
+@media(max-width:64rem){.hero-grid,.contrast-grid,.detail-grid{grid-template-columns:1fr}.detail-img{max-width:30rem}}
+</style>
