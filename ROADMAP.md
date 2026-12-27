@@ -56,6 +56,8 @@ Die Navigation und Seitenzahl dürfen nach technischer und inhaltlicher Prüfung
 ### Phase 0 — Repository- und Projektgrundlage
 **Verantwortlich:** عربي
 
+**Status: Abgeschlossen (27.12.2026)** — siehe Abschnitt 11.
+
 Aufgaben:
 - Repository und bestehenden Inhalt prüfen.
 - Bestehenden Stack, Build- und Deployment-Konfiguration feststellen.
@@ -313,7 +315,7 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | Phase | Status | Ergebnis / Commit | Nächster Schritt |
 |---|---|---|---|
 | Roadmap | In Arbeit | Initiale Projektplanung | Repository-Basis prüfen |
-| 0 — Projektgrundlage | Offen | — | عربي prüft Repository und Stack |
+| 0 — Projektgrundlage | Abgeschlossen | `eda983786853f48337e57f0e3b7d97bfd4a6d569` | Phase 1 nach Review |
 | 1 — Designsystem | Offen | — | Nach Phase 0 |
 | 2 — KI-Bildproduktion | Offen | — | Art Direction festlegen |
 | 3 — Inhalte & IA | Offen | — | Seiten und deutsche Texte |
@@ -326,3 +328,72 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | 10 — Übergabe | Offen | — | Demo und Launch-Checkliste |
 
 **Regel für Statusänderungen:** Eine Phase wird erst dann auf „Abgeschlossen“ gesetzt, wenn ihre Abnahmekriterien erfüllt und die Ergebnisse geprüft sind. عربي aktualisiert dieses Protokoll nach jedem abgeschlossenen Arbeitsschritt.
+
+## 11. Phase 0 — Ergebnis (27.12.2026)
+
+### Ausgangszustand
+
+- Repository `Ebram-Elgawly/die-wunderkammer`, Branch `main`,
+  Ausgangs-HEAD `c8ee1eb13af4bdccecaf1098ce2dd1f7e7de01a3`
+  („docs: add project roadmap and execution plan“), davor `e9ec40e`
+  („Initial commit“).
+- Inhalt vor Phase 0: nur `README.md` (Platzhalter) und `ROADMAP.md`.
+- Kein Code, keine Dependencies, keine Build-/Deployment-Konfiguration,
+  keine Assets. Es gab keinen bestehenden Stack zu erhalten.
+
+### Gewählte Technik und Architektur
+
+- **Astro (statischer Output) + TypeScript strict + natives CSS.**
+- Begründung: inhalts-/bildgetriebene Multi-Page-Website ohne Shop/Login;
+  echtes HTML pro Route, standardmäßig kein Client-JavaScript, gute lokale
+  SEO-Grundlage, Komponentenmodell für gemeinsame Bausteine ab Phase 4 und
+  eingebaute Bildoptimierung für Phase 2/8. Details und verworfene
+  Alternativen: `docs/ARCHITECTURE.md`.
+- Verzeichnis-URLs mit Trailing Slash, Build-Ziel `dist/`, kein
+  Produktions-`site`-Wert und standardmäßig `noindex`, solange Domain,
+  Geschäftsdaten, Bildrechte und Rechtstexte nicht bestätigt sind.
+- Deployment bewusst offen (Launch-Blocker); `dist/` ist rein statisch und
+  hostingunabhängig.
+
+### Umgesetzte Änderungen
+
+- `package.json` / `package-lock.json`: Astro, `@astrojs/check`,
+  TypeScript; Scripts `dev`, `build`, `preview`, `check`.
+- `astro.config.mjs`, `tsconfig.json` (strict), `.gitignore`, `.nvmrc`.
+- `src/layouts/BaseLayout.astro`: deutsches HTML-Grundgerüst, Title-/
+  Description-/Robots-Logik, Skip-Link, `<main>`.
+- `src/data/site.ts`: typisierte Site-Konfiguration ohne unbestätigte
+  Geschäftsdaten plus Routen-Manifest der geplanten Seiten (erzeugt noch
+  keine Platzhalter-Seiten).
+- `src/styles/global.css`: nur Reset, Defaults, sichtbarer Fokus,
+  `prefers-reduced-motion` — kein Designsystem (Phase 1).
+- `src/pages/index.astro`: technischer Phase-0-Platzhalter, ausdrücklich
+  kein Homepage-Design; `src/pages/404.astro`.
+- `public/robots.txt`: Demo bleibt aus Suchindexen ausgeschlossen.
+- `README.md` und `docs/ARCHITECTURE.md`: Stack, Befehle, Struktur,
+  Konventionen und Entscheidungsbegründung.
+- Keine Bilder, kein Homepage-Design, keine Komponenten (Phase 1/2/4).
+
+### Tests
+
+- `npm install`: erfolgreich (Node 24, npm 10).
+- `npm run check`: erfolgreich, 0 Fehler / 0 Warnungen / 0 Hinweise.
+- `npm run build`: erfolgreich, 2 statische Seiten (`/`, `/404.html`)
+  plus `robots.txt` in `dist/`.
+- Build-Ausgabe geprüft: `<html lang="de">` und
+  `noindex, nofollow` vorhanden.
+- Kein Browser-/Designtest, weil Phase 0 kein Design enthält.
+
+### Commits
+
+- Foundation: `eda983786853f48337e57f0e3b7d97bfd4a6d569`
+  („chore: establish Astro project foundation (phase 0)“), direkt auf
+  `main`, keine Branches/PRs.
+- Dieses Roadmap-Update folgt als eigener Docs-Commit, damit der
+  Foundation-SHA hier exakt festgehalten werden kann.
+
+### Status und nächster Schritt
+
+- **Phase 0: Completed / Abgeschlossen.**
+- Nächster Schritt nach Review durch den Projektinhaber:
+  **Phase 1 — Brand Direction und Designsystem.** Nicht vorzeitig begonnen.
