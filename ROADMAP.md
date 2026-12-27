@@ -712,6 +712,7 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
   `[PLATZHALTER …]`-Stellen; keine versteckten oder real wirkenden
   Ersatzdaten.
 - Cloudflare Static Assets unverändert; kein SSR/KV/Images-Binding.
+- Commit: `fd453b740ca922871fa93ca7583a937fbe13dbe1` auf `main`.
 - **Phase 7: Completed / Abgeschlossen** als Muster-Phase. Das ist
   keine Rechtskonformität: alle Launch-Blocker aus
   `docs/LEGAL-LAUNCH-CHECKLIST.md` (Inhaber-Identität, Anschrift,
