@@ -323,7 +323,7 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | 1 — Designsystem | Abgeschlossen | `cb179cae9e77c5d9c393afc12cfe8f6c84bfa908` | Phase 2 nach Review |
 | 2 — KI-Bildproduktion | Abgeschlossen | 16 KI-Bilder, `docs/IMAGE-ASSETS.md`; Cloudflare-Static-Assets-Fix | Phase 3 nach Review |
 | 3 — Inhalte & IA | Abgeschlossen | IA, deutsche Texte, SEO-Strategie, Content-Verification (Docs) | Phase 4 nach Review |
-| 4 — Komponenten | Offen | — | Gemeinsame UI bauen |
+| 4 — Komponenten | Abgeschlossen | Gemeinsame UI, Header/Footer, A11y/Responsive-Tests | Phase 5 nach Review |
 | 5 — Homepage | Offen | — | Homepage implementieren |
 | 6 — Unterseiten | Offen | — | Sieben Unterseiten |
 | 7 — Rechtliche Muster | Offen | — | Demo-Muster und Platzhalter |
@@ -556,3 +556,35 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 - **Phase 3: Completed / Abgeschlossen.** Nächster Schritt nach Review
   durch den Projektinhaber: **Phase 4 — Umsetzung der gemeinsamen
   Komponenten.** Nicht vorzeitig begonnen.
+
+## 15. Phase 4 — Ergebnis (27.12.2026)
+
+- Gemeinsame, tokenbasierte Komponenten gebaut: `Header` (sticky,
+  Desktop-Navigation mit aktivem Zustand, Kontakt-CTA, mobiles
+  Sheet-Menü in Deep Green mit Fokusfalle, Escape, Scroll-Sperre und
+  Fokus-Rückgabe), `Footer` (Marke/Adresse, Entdecken, Kontakt,
+  Rechtszeile mit Demo-Hinweis; keine unbestätigten Telefon-/E-Mail-/
+  Öffnungszeiten-Angaben), `Container`, `Button`, `TextLink`,
+  `SectionHeading`, `ImageFrame` (Token-Ratios, Arch-Signatur),
+  `EditorialCard`, `ServiceCard`, `Breadcrumbs`, `Badge`, `ContactCTA`.
+- `BaseLayout` bindet Header/Footer und Skip-Link ein; `noindex`
+  bleibt Standard. Die Index-Seite ist ausdrücklich eine technische
+  Komponenten-Vorschau („Phase 4 · UI Foundation“), keine Homepage
+  (Phase 5) und keine veröffentlichten Geschäftsdaten.
+- Bilder: SVG-Container (WebP eingebettet) rendern direkt im Browser
+  (natürliche Breiten 1280/1600 verifiziert); keine Extraktion in
+  dieser Phase, keine Bilder verändert.
+- Tests ausgeführt: `npm ci` erfolgreich, `npm run check` 0/0/0,
+  `npm run build` erfolgreich (2 Seiten). Playwright/Chromium auf dem
+  Production-Build bei 320/375/390/768/1024/1440 px: horizontaler
+  Overflow 0, keine Console-/Page-Fehler, Bilder geladen. Mobiles Menü:
+  Öffnen setzt `aria-expanded`, Fokus auf erstem Link, Escape schließt
+  und gibt Fokus an den Menü-Button zurück. axe (WCAG 2.2 AA):
+  0 Verletzungen. Reduced Motion: Transition-Dauer ~0.
+- Gefundener und behobener Fehler: `backdrop-filter` am Header machte
+  ihn zum Containing Block für das fixe Mobile-Panel (Panel kollabierte);
+  Header ist jetzt deckend Ivory, Panel füllt den Viewport.
+- Cloudflare Static-Assets-Konfiguration unverändert; kein SSR/KV/
+  Images-Binding. Kein Homepage-/Unterseiten-Bau, Phase 5 nicht begonnen.
+- **Phase 4: Completed / Abgeschlossen.** Nächster Schritt nach Review
+  durch den Projektinhaber: **Phase 5 — Homepage.**

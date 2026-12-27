@@ -1,0 +1,74 @@
+---
+import Container from './Container.astro';
+import { navItems, site } from '../data/site';
+const path = Astro.url.pathname;
+const isActive = (href:string) => href==='/' ? path==='/' : path.startsWith(href);
+---
+<header class="header">
+ <Container width="wide"><div class="bar">
+  <a class="wordmark" href="/" aria-label="Die Wunderkammer — zur Startseite">
+    <span class="mark" aria-hidden="true"><span></span></span>
+    <span>Die <em>Wunderkammer</em></span>
+  </a>
+  <nav class="desktop-nav" aria-label="Hauptnavigation">
+    <ul>{navItems.map(item=><li><a href={item.path} aria-current={isActive(item.path)?'page':undefined} class:list={{active:isActive(item.path)}}>{item.label}</a></li>)}</ul>
+  </nav>
+  <a class="contact" href="/kontakt/" aria-current={isActive('/kontakt/')?'page':undefined}>Kontakt</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Menü öffnen" data-menu-button>
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+ </div></Container>
+ <div class="mobile-panel" id="mobile-navigation" hidden data-mobile-panel>
+   <nav aria-label="Mobile Hauptnavigation">
+     <p class="mobile-claim">„{site.claim}“</p>
+     <ul>{navItems.map(item=><li><a href={item.path} aria-current={isActive(item.path)?'page':undefined}>{item.label}</a></li>)}
+     <li><a class="mobile-contact" href="/kontakt/">Kontakt aufnehmen</a></li></ul>
+   </nav>
+ </div>
+</header>
+<script>
+ const button=document.querySelector('[data-menu-button]');
+ const panel=document.querySelector('[data-mobile-panel]');
+ if(button instanceof HTMLButtonElement && panel instanceof HTMLElement){
+  const focusables=()=>Array.from(panel.querySelectorAll<HTMLElement>('a[href]'));
+  const close=(restore=true)=>{panel.hidden=true;button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Menü öffnen');document.body.style.overflow='';if(restore)button.focus();};
+  const open=()=>{panel.hidden=false;button.setAttribute('aria-expanded','true');button.setAttribute('aria-label','Menü schließen');document.body.style.overflow='hidden';focusables()[0]?.focus();};
+  button.addEventListener('click',()=>panel.hidden?open():close());
+  panel.addEventListener('click',e=>{if(e.target instanceof Element && e.target.closest('a'))close(false);});
+  document.addEventListener('keydown',e=>{
+   if(panel.hidden)return;
+   if(e.key==='Escape')close();
+   if(e.key==='Tab'){const items=[button,...focusables()];const first=items[0],last=items[items.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+  });
+  matchMedia('(min-width: 64rem)').addEventListener('change',e=>{if(e.matches&&!panel.hidden)close(false);});
+ }
+</script>
+<style>
+.header{position:sticky;top:0;z-index:50;background:var(--color-ivory);border-bottom:1px solid var(--color-border)}
+.bar{display:flex;align-items:center;gap:var(--space-5);min-height:4.75rem}
+.wordmark{display:inline-flex;align-items:center;gap:.65rem;margin-right:auto;color:var(--color-deep);font:600 1.3rem/1 var(--font-display);text-decoration:none;white-space:nowrap}
+.wordmark em{font-style:italic;font-weight:500}
+.mark{display:grid;place-items:end center;width:1.65rem;height:2rem;border:1.5px solid var(--color-botanical);border-radius:var(--radius-arch);padding-bottom:.35rem}
+.mark span{width:.55rem;height:.55rem;border-radius:50%;background:var(--color-clay)}
+.desktop-nav ul{display:flex;gap:clamp(.8rem,1.6vw,1.5rem);margin:0;padding:0;list-style:none}
+.desktop-nav a{position:relative;display:inline-flex;align-items:center;min-height:var(--touch-target);color:var(--color-ink);font:500 var(--text-sm)/var(--leading-ui) var(--font-ui);text-decoration:none}
+.desktop-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:.55rem;height:2px;background:var(--color-clay);transition:right var(--duration-base) var(--ease-out)}
+.desktop-nav a:hover::after,.desktop-nav a.active::after{right:0}.desktop-nav a.active{font-weight:700}
+.contact{display:inline-flex;align-items:center;min-height:var(--touch-target);padding:.55rem 1.1rem;border:1px solid var(--color-botanical);border-radius:var(--radius-pill);color:var(--color-botanical);font:600 var(--text-sm)/var(--leading-ui) var(--font-ui);text-decoration:none;transition:background var(--duration-fast),color var(--duration-fast)}
+.contact:hover{background:var(--color-botanical);color:var(--color-paper)}
+.menu-button{display:none;width:var(--touch-target);height:var(--touch-target);border:1px solid var(--color-border-strong);border-radius:50%;background:var(--color-paper);cursor:pointer}
+.menu-button span{display:block;width:1.25rem;height:2px;margin:.32rem auto;background:var(--color-deep);transition:transform var(--duration-fast)}
+.menu-button[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-button[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mobile-panel{position:fixed;inset:4.75rem 0 0;z-index:49;overflow:auto;background:var(--color-deep);color:var(--color-ivory);padding:var(--space-6) var(--space-gutter) var(--space-8)}
+.mobile-claim{font:italic 500 var(--text-lg)/1.3 var(--font-display);color:var(--color-dusty-rose)}
+.mobile-panel ul{margin:var(--space-5) 0 0;padding:0;list-style:none}
+.mobile-panel li{border-top:1px solid rgb(247 243 236/.18)}
+.mobile-panel a{display:flex;align-items:center;min-height:3.75rem;color:var(--color-ivory);font:500 clamp(1.7rem,7vw,2.4rem)/1.1 var(--font-display);text-decoration:none}
+.mobile-panel a[aria-current="page"]{color:var(--color-dusty-rose)}
+.mobile-panel .mobile-contact{justify-content:center;margin-top:var(--space-5);border:1px solid var(--color-sage);border-radius:var(--radius-pill);font:600 var(--text-base)/var(--leading-ui) var(--font-ui)}
+@media(max-width:63.99rem){.desktop-nav,.contact{display:none}.menu-button{display:block}.wordmark{font-size:1.18rem}}
+@media(max-width:22rem){.wordmark{font-size:1.02rem}.mark{width:1.4rem;height:1.75rem}}
+</style>

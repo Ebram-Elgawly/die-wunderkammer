@@ -1,18 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-// Phase 0 technical placeholder only — this is NOT the homepage design.
-// The homepage is Phase 5; brand/design system is Phase 1.
+import Container from '../components/Container.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import EditorialCard from '../components/EditorialCard.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Badge from '../components/Badge.astro';
+// Phase 4 component foundation preview only — NOT the Phase 5 homepage.
 ---
-
-<BaseLayout
-  title="Die Wunderkammer"
-  description="Technische Projektgrundlage (Phase 0). Die eigentliche Website entsteht in den folgenden Phasen der Roadmap."
->
-  <h1>Die Wunderkammer</h1>
-  <p>
-    Phase 0 — Repository- und Projektgrundlage. Diese Seite dient nur dem
-    technischen Nachweis, dass Build und Grundstruktur funktionieren. Sie ist
-    kein Homepage-Design und enthält keine veröffentlichten Geschäftsdaten.
-  </p>
+<BaseLayout title="Die Wunderkammer" description="Phase 4: gemeinsame Komponenten und UI-Grundlage der Demo-Website.">
+ <section class="preview"><Container width="wide">
+  <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Komponenten'}]} />
+  <div class="intro">
+   <div><Badge>Phase 4 · UI Foundation</Badge>
+    <h1>Jedes Stück ein <em>Fundstück.</em></h1>
+    <p>Technische Komponenten-Vorschau der Contemporary Wunderkammer — noch keine Homepage und keine veröffentlichten Geschäftsdaten.</p>
+    <div class="actions"><Button href="/kontakt/" variant="accent">Kontakt aufnehmen</Button><Button href="/ueber-uns/" variant="secondary">Entdecken</Button></div>
+    <p><TextLink href="/blumen-und-straeusse/">Blumen &amp; Sträuße ansehen</TextLink></p>
+   </div>
+   <ImageFrame src="/images/hero/hero-arch-portrait.svg" alt="Blumenarrangement in dunkelgrünem Keramikgefäß vor einem bogenförmigen Schatten auf heller Wand" ratio="portrait" shape="arch" eager />
+  </div>
+ </Container></section>
+ <section class="cards"><Container width="wide">
+  <SectionHeading eyebrow="Gemeinsame Komponenten" title="Kuratiert, nicht generisch." lead="Cards, Bildrahmen und Aktionen folgen derselben editoriellen Sprache — von Blumen bis zu ausgewählten Objekten." />
+  <div class="grid">
+   <ServiceCard title="Blumen & Sträuße" text="Floristische Gestaltung mit Handschrift — individuell und ausdrucksstark." href="/blumen-und-straeusse/" image="/images/flowers/bouquet-on-linen.svg" imageAlt="Locker gebundener Blumenstrauß mit Dahlien und Beeren auf natürlichem Leinen" badge="Floristik" />
+   <EditorialCard title="Pflanzen & Accessoires" text="Ausgewählte Stücke zum Entdecken: Keramik, Pflanzen und schöne Dinge für Zuhause." href="/pflanzen-und-accessoires/" image="/images/plants-accessories/vase-collection.svg" imageAlt="Sammlung ungewöhnlicher Keramikvasen in Grün, Ton und Creme mit einer Dahlie" badge="Entdecken" />
+  </div>
+ </Container></section>
+ <ContactCTA />
 </BaseLayout>
+<style>
+.preview{padding-block:var(--space-6) var(--space-section)}
+.intro{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:var(--space-6)}
+h1{font-size:var(--text-display);line-height:var(--leading-tight);letter-spacing:var(--tracking-display);margin:var(--space-4) 0}
+h1 em{color:var(--color-clay);font-weight:500}
+.intro p{font-size:var(--text-lg);color:var(--color-text-muted)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-block:var(--space-5)}
+.cards{padding-bottom:var(--space-section)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--grid-gap)}
+@media(max-width:48rem){.intro,.grid{grid-template-columns:1fr}.intro :global(.frame){max-width:32rem}}
+</style>

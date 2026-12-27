@@ -1,8 +1,10 @@
-# Komponenten
+# Shared components (Phase 4)
 
-Wiederverwendbare UI-Komponenten (Header, Navigation, Footer, Buttons,
-Cards, Bildmodule) entstehen hier ab Phase 4 auf Basis des Designsystems
-aus Phase 1. In Phase 0 wird bewusst noch keine Komponente gebaut.
+Reusable, token-driven Astro components: `Header`, `Footer`, `Container`,
+`Button`, `TextLink`, `SectionHeading`, `ImageFrame`, `EditorialCard`,
+`ServiceCard`, `Breadcrumbs`, `Badge`, `ContactCTA`.
 
-Konventionen: `PascalCase.astro`, eine Verantwortung pro Datei, Props als
-TypeScript-`interface Props`. Siehe `../../docs/ARCHITECTURE.md`.
+Rules: use design tokens only; keep touch targets ≥48px; preserve visible
+focus and reduced-motion behavior; never present unconfirmed business facts
+(phone, e-mail, opening hours, prices, delivery) as confirmed. The index
+page is a component preview, not the Phase 5 homepage.

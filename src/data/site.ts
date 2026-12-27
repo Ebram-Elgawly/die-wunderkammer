@@ -16,7 +16,19 @@ export const site = {
    * noindex explicitly once that confirmation exists.
    */
   defaultNoIndex: true,
+  address: 'Roßbachstraße 1, 88212 Ravensburg',
+  claim: 'Jedes Stück ein Fundstück.',
 } as const;
+
+export const navItems = [
+  { path: '/', label: 'Home' },
+  { path: '/blumen-und-straeusse/', label: 'Blumen' },
+  { path: '/hochzeitsfloristik/', label: 'Hochzeit' },
+  { path: '/trauerfloristik/', label: 'Trauer' },
+  { path: '/eventfloristik/', label: 'Events' },
+  { path: '/pflanzen-und-accessoires/', label: 'Accessoires' },
+  { path: '/ueber-uns/', label: 'Über uns' },
+] as const;
 
 export interface PlannedRoute {
   /** URL path with trailing slash, matching astro.config trailingSlash. */

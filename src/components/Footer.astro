@@ -1,0 +1,32 @@
+---
+import Container from './Container.astro';
+import { site } from '../data/site';
+const year=new Date().getFullYear();
+const discover=[['Blumen & Sträuße','/blumen-und-straeusse/'],['Hochzeitsfloristik','/hochzeitsfloristik/'],['Trauerfloristik','/trauerfloristik/'],['Eventfloristik','/eventfloristik/'],['Pflanzen & Accessoires','/pflanzen-und-accessoires/'],['Über uns','/ueber-uns/']];
+---
+<footer class="footer"><Container width="wide">
+ <div class="grid">
+  <div class="brand"><a class="wordmark" href="/">Die <em>Wunderkammer</em></a>
+   <p>Floristik, Pflanzen und ausgewählte Stücke zum Entdecken — in Ravensburg.</p>
+   <p class="claim">„{site.claim}“</p><address>{site.address}</address></div>
+  <nav aria-label="Footer Navigation"><h2>Entdecken</h2><ul>{discover.map(([label,href])=><li><a href={href}>{label}</a></li>)}</ul></nav>
+  <div><h2>Kontakt</h2><p>Sie haben eine Idee oder einen besonderen Anlass?</p><a class="contact-link" href="/kontakt/">Kontakt aufnehmen <span aria-hidden="true">→</span></a>
+   <p class="demo">Demo-Website — Kontaktangaben und Rechtstexte werden vor Veröffentlichung bestätigt.</p></div>
+ </div>
+ <div class="legal"><span>© {year} Die Wunderkammer</span><nav aria-label="Rechtliche Hinweise"><a href="/impressum/">Impressum (Muster)</a><a href="/datenschutz/">Datenschutz (Muster)</a></nav></div>
+</Container></footer>
+<style>
+.footer{background:var(--color-deep);color:var(--color-ivory);padding-top:var(--space-section)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--space-7);padding-bottom:var(--space-8)}
+.wordmark{color:var(--color-ivory);font:600 var(--text-2xl)/1 var(--font-display);text-decoration:none}.wordmark em{font-weight:500}
+.brand p,.footer div p{color:var(--color-sage);max-width:34ch}.claim{font:italic 500 var(--text-lg)/1.3 var(--font-display);color:var(--color-dusty-rose)!important}
+address{font-style:normal;color:var(--color-ivory)}
+h2{margin:0 0 var(--space-4);color:var(--color-ivory);font:600 var(--text-xs)/var(--leading-ui) var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase}
+ul{margin:0;padding:0;list-style:none}.footer li a,.legal a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--color-sage);text-decoration:none}
+.footer a:hover{color:var(--color-paper);text-decoration:underline;text-underline-offset:.2em}
+.contact-link{display:inline-flex;align-items:center;min-height:var(--touch-target);color:var(--color-ivory);font-weight:700}
+.demo{font-size:var(--text-sm)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-4);padding-block:var(--space-4);border-top:1px solid rgb(247 243 236/.18);color:var(--color-sage);font-size:var(--text-sm)}
+.legal nav{display:flex;gap:var(--space-5)}
+@media(max-width:48rem){.grid{grid-template-columns:1fr;gap:var(--space-6)}}
+</style>

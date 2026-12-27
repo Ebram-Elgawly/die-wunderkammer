@@ -1,0 +1,6 @@
+---
+import EditorialCard from './EditorialCard.astro';
+interface Props { title:string; text:string; href:string; image:string; imageAlt:string; badge?:string }
+const props=Astro.props;
+---
+<EditorialCard {...props} linkLabel="Bereich entdecken" />

@@ -1,0 +1,16 @@
+---
+interface Props { href?:string; variant?:'primary'|'secondary'|'accent'|'inverse'; type?:'button'|'submit'; disabled?:boolean; class?:string }
+const {href,variant='primary',type='button',disabled=false,class:className=''} = Astro.props;
+const cls=['button',`button--${variant}`,className];
+---
+{href ? <a class:list={cls} href={href} aria-disabled={disabled||undefined} tabindex={disabled?-1:undefined}><slot /></a>
+: <button class:list={cls} type={type} disabled={disabled}><slot /></button>}
+<style>
+.button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--touch-target);padding:.7rem 1.35rem;border:1px solid transparent;border-radius:var(--radius-pill);font:600 var(--text-sm)/var(--leading-ui) var(--font-ui);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform var(--duration-fast) var(--ease-out),background var(--duration-fast),color var(--duration-fast),border-color var(--duration-fast)}
+.button:hover{transform:translateY(-2px)} .button:active{transform:translateY(0)}
+.button--primary{background:var(--color-primary);color:var(--color-on-primary)} .button--primary:hover{background:var(--color-primary-hover);color:var(--color-on-primary)}
+.button--secondary{background:transparent;color:var(--color-primary);border-color:var(--color-primary)} .button--secondary:hover{background:var(--color-bg-soft);color:var(--color-deep)}
+.button--accent{background:var(--color-accent);color:var(--color-paper)} .button--accent:hover{background:var(--color-berry);color:var(--color-paper)}
+.button--inverse{background:var(--color-ivory);color:var(--color-deep)} .button--inverse:hover{background:var(--color-sage);color:var(--color-deep)}
+.button[disabled],.button[aria-disabled="true"]{opacity:.55;pointer-events:none}
+</style>

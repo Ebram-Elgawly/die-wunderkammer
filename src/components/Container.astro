@@ -1,0 +1,9 @@
+---
+interface Props { width?: 'narrow'|'content'|'wide'; class?: string }
+const { width='content', class:className='' } = Astro.props;
+---
+<div class:list={['container',`container--${width}`,className]}><slot /></div>
+<style>
+.container{width:min(100% - (2 * var(--space-gutter)),var(--container-content));margin-inline:auto}
+.container--narrow{max-width:var(--container-narrow)} .container--wide{max-width:var(--container-wide)}
+</style>

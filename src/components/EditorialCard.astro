@@ -1,0 +1,14 @@
+---
+import ImageFrame from './ImageFrame.astro'; import TextLink from './TextLink.astro'; import Badge from './Badge.astro';
+interface Props { title:string; text:string; href?:string; linkLabel?:string; image?:string; imageAlt?:string; badge?:string }
+const {title,text,href,linkLabel='Mehr entdecken',image,imageAlt='',badge}=Astro.props;
+---
+<article class="card">
+ {image && <ImageFrame src={image} alt={imageAlt} ratio="editorial" />}
+ <div class="body">{badge && <Badge>{badge}</Badge>}<h3>{title}</h3><p>{text}</p>{href && <TextLink href={href}>{linkLabel}</TextLink>}</div>
+</article>
+<style>
+.card{overflow:hidden;background:var(--color-bg-raised);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);transition:transform var(--duration-base) var(--ease-out),box-shadow var(--duration-base)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)} .card :global(.frame){border-radius:0;box-shadow:none}
+.body{padding:var(--space-5)} h3{margin:var(--space-3) 0 var(--space-2);font-size:var(--text-xl)} p{margin:0 0 var(--space-4);color:var(--color-text-muted)}
+</style>

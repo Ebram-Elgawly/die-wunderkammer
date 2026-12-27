@@ -1,0 +1,9 @@
+---
+interface Props { href:string; external?:boolean; class?:string }
+const {href,external=false,class:className=''} = Astro.props;
+---
+<a class:list={['text-link',className]} href={href} {...external?{target:'_blank',rel:'noopener noreferrer'}:{}}><slot />{external && <span aria-hidden="true"> ↗</span>}{external && <span class="sr-only"> (öffnet in neuem Tab)</span>}</a>
+<style>
+.text-link{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color var(--duration-fast)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
