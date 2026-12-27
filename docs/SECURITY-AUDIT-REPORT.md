@@ -143,7 +143,7 @@ Content-Security-Policy: default-src 'none';
   keine Console-/Page-Errors (außer erwartetes 404), Motion aktiv,
   mobiles Menü Öffnen/Escape OK. Echtes Safari/iOS nicht getestet.
 - Live-Header vor dem Fix geprüft (CSP mit `unsafe-inline`, kein HSTS);
-  nach Deployment erneut zu verifizieren (siehe ROADMAP).
+  Post-Deployment-Verifikation siehe Abschnitt unten.
 
 ## Vulnerabilities Found & Fixes Implemented
 
@@ -167,3 +167,66 @@ Keine kritischen/hohen Funde; keine Secrets rotiert (keine gefunden).
 - Vor öffentlichem Launch: CSP/HSTS auf eigener Domain erneut prüfen,
   `security.txt` mit echter Kontaktadresse ergänzen, echtes
   Safari/iOS + Screen Reader testen.
+
+## Post-Deployment Verification (2026-12-27, 21:03 CET)
+
+Unabhängige Nachprüfung der Live-Deployment
+`https://die-wunderkammer.ebram-a.workers.dev/` gegen Commit
+`06e469889bafd5cbcb0706aee324b33579be8410` (HEAD von `main` zum
+Prüfzeitpunkt). Keine Codeänderung nötig — keine Abweichung gefunden.
+
+### Live-Response-Header (Startseite, HTTP 200)
+
+- `Content-Security-Policy: default-src 'none'; script-src 'self'
+  'sha256-+kkV2W1UQV/D1JbpMe2zynv7jJD3vQ3hhqbhba+UMis='; style-src
+  'self'; img-src 'self'; font-src 'self'; connect-src 'none';
+  media-src 'none'; object-src 'none'; frame-src 'none';
+  worker-src 'none'; manifest-src 'self'; base-uri 'none';
+  form-action 'none'; frame-ancestors 'none'` — exakt wie in
+  `public/_headers` des geprüften Commits, ohne `unsafe-inline`,
+  ohne `unsafe-eval`, ohne Wildcard-Quellen.
+- `Strict-Transport-Security: max-age=31536000; includeSubDomains`
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy:` 19 Features deaktiviert (u. a. camera,
+  microphone, geolocation, payment, usb)
+- `X-Frame-Options: DENY`
+- `Cross-Origin-Opener-Policy: same-origin`
+- `Cross-Origin-Resource-Policy: same-origin`
+- `X-Robots-Tag: noindex, nofollow` (Demo-Schutz aktiv)
+- Kein `Set-Cookie`.
+
+### Interne Dateien nicht öffentlich
+
+`/.env`, `/ROADMAP.md`, `/docs/SECURITY-AUDIT-REPORT.md` und
+`/docs/OWNER-HANDOVER.md` liefern live HTTP 404 (mit denselben
+Security-Headern).
+
+### Seiten und Assets
+
+- Alle 10 Inhaltsseiten HTTP 200 mit Titel, genau einem H1,
+  Viewport-Meta, `noindex` und Navigation: `/`,
+  `/blumen-und-straeusse/`, `/hochzeitsfloristik/`,
+  `/trauerfloristik/`, `/eventfloristik/`,
+  `/pflanzen-und-accessoires/`, `/ueber-uns/`, `/kontakt/`,
+  `/impressum/`, `/datenschutz/`.
+- Unbekannte Route liefert HTTP 404 mit der gestalteten
+  404-Seite („Seite nicht gefunden“, `noindex`); `/404.html`
+  leitet per 307 auf `/404` weiter. Damit sind alle 11 gebauten
+  Seiten live erreichbar.
+- Alle 33 referenzierten Assets (CSS, JS, Bilder) HTTP 200;
+  alle 10 internen Linkziele HTTP 200.
+- Motion-/Mobile-Evidenz auf Asset-Ebene: ausgeliefertes CSS/JS
+  enthält `prefers-reduced-motion`, View Transitions,
+  IntersectionObserver-Reveals und responsive `@media`-Regeln;
+  mobiles Menü ist im Markup vorhanden (`aria-expanded`).
+  Diese Nachprüfung war HTTP-/Asset-basiert; ein erneuter
+  visueller Browser-/Gerätetest wurde in diesem Schritt nicht
+  durchgeführt (Browser-Ergebnisse der Security-Phase oben
+  bleiben die Referenz; echtes Safari/iOS weiterhin ungetestet).
+
+### Ergebnis
+
+Live-Deployment entspricht Commit `06e4698`. Keine
+Deployment-Abweichung, keine Codeänderung, Demo-`noindex`
+unverändert aktiv.
