@@ -1,0 +1,4 @@
+# Unapproved demo: keep out of search indexes until the owner confirms
+# facts, image rights and legal pages (see ROADMAP.md).
+User-agent: *
+Disallow: /

@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Defaults to true while this is an unapproved demo. */
+  noIndex?: boolean;
+}
+
+const { title, description, noIndex = site.defaultNoIndex } = Astro.props;
+const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a href="#inhalt">Zum Inhalt springen</a>
+    <main id="inhalt">
+      <slot />
+    </main>
+  </body>
+</html>
