@@ -1,5 +1,6 @@
 ---
 import Container from './Container.astro';
+import LogoMark from './LogoMark.astro';
 import { navItems, site } from '../data/site';
 const path = Astro.url.pathname;
 const isActive = (href:string) => href==='/' ? path==='/' : path.startsWith(href);
@@ -7,7 +8,7 @@ const isActive = (href:string) => href==='/' ? path==='/' : path.startsWith(href
 <header class="header">
  <Container width="wide"><div class="bar">
   <a class="wordmark" href="/" aria-label="Die Wunderkammer — zur Startseite">
-    <span class="mark" aria-hidden="true"><span></span></span>
+    <LogoMark />
     <span>Die <em>Wunderkammer</em></span>
   </a>
   <nav class="desktop-nav" aria-label="Hauptnavigation">
@@ -50,8 +51,7 @@ const isActive = (href:string) => href==='/' ? path==='/' : path.startsWith(href
 .bar{display:flex;align-items:center;gap:var(--space-5);min-height:4.75rem}
 .wordmark{display:inline-flex;align-items:center;min-height:var(--touch-target);gap:.65rem;margin-right:auto;color:var(--color-deep);font:600 1.3rem/1 var(--font-display);text-decoration:none;white-space:nowrap}
 .wordmark em{font-style:italic;font-weight:500}
-.mark{display:grid;place-items:end center;width:1.65rem;height:2rem;border:1.5px solid var(--color-botanical);border-radius:var(--radius-arch);padding-bottom:.35rem}
-.mark span{width:.55rem;height:.55rem;border-radius:50%;background:var(--color-clay)}
+.wordmark:hover .logo-mark,.wordmark:focus-visible .logo-mark{transform:rotate(-3deg) scale(1.04)}
 .desktop-nav ul{display:flex;gap:clamp(.8rem,1.6vw,1.5rem);margin:0;padding:0;list-style:none}
 .desktop-nav a{position:relative;display:inline-flex;align-items:center;min-height:var(--touch-target);color:var(--color-ink);font:500 var(--text-sm)/var(--leading-ui) var(--font-ui);text-decoration:none}
 .desktop-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:.55rem;height:2px;background:var(--color-clay);transition:right var(--duration-base) var(--ease-out)}
@@ -70,5 +70,5 @@ const isActive = (href:string) => href==='/' ? path==='/' : path.startsWith(href
 .mobile-panel a[aria-current="page"]{color:var(--color-dusty-rose)}
 .mobile-panel .mobile-contact{justify-content:center;margin-top:var(--space-5);border:1px solid var(--color-sage);border-radius:var(--radius-pill);font:600 var(--text-base)/var(--leading-ui) var(--font-ui)}
 @media(max-width:63.99rem){.desktop-nav,.contact{display:none}.menu-button{display:block}.wordmark{font-size:1.18rem}}
-@media(max-width:22rem){.wordmark{font-size:1.02rem}.mark{width:1.4rem;height:1.75rem}}
+@media(max-width:22rem){.wordmark{font-size:1.02rem;gap:.45rem}}
 </style>

@@ -1,0 +1,33 @@
+---
+interface Props { tone?: 'light' | 'dark'; }
+const { tone = 'light' } = Astro.props;
+---
+<svg class:list={['logo-mark', tone]} viewBox="0 0 48 56" aria-hidden="true" focusable="false">
+  <path class="arch" d="M7 52V25a17 17 0 0 1 34 0v27" />
+  <path class="petal petal-left" d="M22.5 35C13.8 32.4 8.7 23.8 10.4 13.2c7.8 2.8 11.9 10.1 12.1 21.8Z" />
+  <path class="petal petal-right" d="M25.5 35c8.7-2.6 13.8-11.2 12.1-21.8-7.8 2.8-11.9 10.1-12.1 21.8Z" />
+  <path class="petal petal-centre" d="M24 36c-6.8-8.2-6.2-20.4 0-28.6 6.2 8.2 6.8 20.4 0 28.6Z" />
+  <path class="petal-line" d="M24 31.5c-2.8-5-2.5-12 0-17.2 2.5 5.2 2.8 12.2 0 17.2Z" />
+  <path class="stem" d="M24 35v14" />
+  <path class="leaf leaf-left" d="M23.6 45c-5.8.2-9.7-2.8-11.2-8.2 5.4.5 9.2 3.2 11.2 8.2Z" />
+  <path class="leaf leaf-right" d="M24.4 42.5c5.5.2 9.2-2.6 10.7-7.7-5.1.5-8.7 3-10.7 7.7Z" />
+  <circle class="heart" cx="24" cy="34.5" r="2.15" />
+</svg>
+<style>
+.logo-mark{display:block;flex:0 0 auto;width:2rem;height:2.34rem;overflow:visible;transition:transform var(--duration-base) var(--ease-organic)}
+.arch{fill:none;stroke:var(--color-botanical);stroke-width:2.2;stroke-linecap:round}
+.petal-left{fill:var(--color-berry)}
+.petal-right{fill:var(--color-marigold)}
+.petal-centre{fill:var(--color-clay)}
+.petal-line{fill:none;stroke:var(--color-ivory);stroke-width:1.35;stroke-linecap:round;opacity:.82}
+.stem{fill:none;stroke:var(--color-botanical);stroke-width:2.4;stroke-linecap:round}
+.leaf-left{fill:var(--color-botanical)}
+.leaf-right{fill:#71806f}
+.heart{fill:var(--color-ivory)}
+.logo-mark.dark .arch{stroke:var(--color-sage)}
+.logo-mark.dark .stem{stroke:var(--color-sage)}
+.logo-mark.dark .leaf-left{fill:var(--color-sage)}
+.logo-mark.dark .leaf-right{fill:#9db09a}
+@media(max-width:22rem){.logo-mark{width:1.72rem;height:2.01rem}}
+@media(prefers-reduced-motion:reduce){.logo-mark{transition:none}}
+</style>

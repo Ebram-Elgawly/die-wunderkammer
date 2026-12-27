@@ -918,3 +918,15 @@ legal demo warnings unchanged, no copy/business data changed.
   (GitHub/Cloudflare), Build-Zeit-Abhängigkeiten, Launch-Blocker
   (Recht, Bildrechte, Domain, Indexierung). Keine weitere Phase
   ohne ausdrückliche Freigabe.
+
+## Logo Refresh — Florale Bildmarke (2026-12-27)
+
+- Neue kreative Bildmarke: dreiblättrige Blüte/Tulpe in Berry, Clay und
+  Marigold mit Stiel und Blättern im Wunderkammer-Bogen; Wortmarke bleibt.
+- Gemeinsame Komponente `src/components/LogoMark.astro` in Header und
+  Footer (dunkle Variante), passendes `public/favicon.svg`.
+- Dekoratives SVG (`aria-hidden`), Link-Label unverändert, dezente
+  Hover-/Fokus-Bewegung mit Reduced-Motion-Schutz.
+- Tests: `npm run check` 0/0/0, `npm run build` (11 Seiten),
+  `security:check` OK, Chromium 1440/390/320 ohne Overflow oder
+  Console-Fehler, axe WCAG 2.2 AA ohne Verstöße.
