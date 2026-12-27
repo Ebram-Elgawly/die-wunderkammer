@@ -2,7 +2,7 @@
 import Container from './Container.astro';
 import { site } from '../data/site';
 const year=new Date().getFullYear();
-const discover=[['Blumen & Sträuße','/blumen-und-straeusse/'],['Hochzeitsfloristik','/hochzeitsfloristik/'],['Trauerfloristik','/trauerfloristik/'],['Eventfloristik','/eventfloristik/'],['Pflanzen & Accessoires','/pflanzen-und-accessoires/'],['Über uns','/ueber-uns/']];
+const discover=[['Blumen & Sträuße','/#blumen'],['Hochzeitsfloristik','/#hochzeit'],['Trauerfloristik','/#trauer'],['Eventfloristik','/#events'],['Pflanzen & Accessoires','/#accessoires'],['Über uns','/#ueber-uns']];
 ---
 <footer class="footer"><Container width="wide">
  <div class="grid">
@@ -10,10 +10,10 @@ const discover=[['Blumen & Sträuße','/blumen-und-straeusse/'],['Hochzeitsflori
    <p>Floristik, Pflanzen und ausgewählte Stücke zum Entdecken — in Ravensburg.</p>
    <p class="claim">„{site.claim}“</p><address>{site.address}</address></div>
   <nav aria-label="Footer Navigation"><h2>Entdecken</h2><ul>{discover.map(([label,href])=><li><a href={href}>{label}</a></li>)}</ul></nav>
-  <div><h2>Kontakt</h2><p>Sie haben eine Idee oder einen besonderen Anlass?</p><a class="contact-link" href="/kontakt/">Kontakt aufnehmen <span aria-hidden="true">→</span></a>
+  <div><h2>Kontakt</h2><p>Sie haben eine Idee oder einen besonderen Anlass?</p><a class="contact-link" href="/#kontakt">Kontakt aufnehmen <span aria-hidden="true">→</span></a>
    <p class="demo">Demo-Website — Kontaktangaben und Rechtstexte werden vor Veröffentlichung bestätigt.</p></div>
  </div>
- <div class="legal"><span>© {year} Die Wunderkammer</span><nav aria-label="Rechtliche Hinweise"><a href="/impressum/">Impressum (Muster)</a><a href="/datenschutz/">Datenschutz (Muster)</a></nav></div>
+ <div class="legal"><span>© {year} Die Wunderkammer</span><nav aria-label="Rechtliche Hinweise"><span>Impressum (Muster)</span><span>Datenschutz (Muster)</span></nav></div>
 </Container></footer>
 <style>
 .footer{background:var(--color-deep);color:var(--color-ivory);padding-top:var(--space-section)}

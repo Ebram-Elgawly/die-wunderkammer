@@ -13,7 +13,7 @@ const pageTitle=title===site.name?title:`${title} | ${site.name}`;
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{pageTitle}</title><meta name="description" content={description} />
 {noIndex && <meta name="robots" content="noindex, nofollow" />}
-<meta name="generator" content={Astro.generator} />
+<meta property="og:type" content="website" /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} /><meta property="og:image" content="/images/hero/hero-signature-still-life.svg" /><meta name="generator" content={Astro.generator} />
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>

@@ -324,6 +324,7 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | 2 — KI-Bildproduktion | Abgeschlossen | 16 KI-Bilder, `docs/IMAGE-ASSETS.md`; Cloudflare-Static-Assets-Fix | Phase 3 nach Review |
 | 3 — Inhalte & IA | Abgeschlossen | IA, deutsche Texte, SEO-Strategie, Content-Verification (Docs) | Phase 4 nach Review |
 | 4 — Komponenten | Abgeschlossen | Gemeinsame UI, Header/Footer, A11y/Responsive-Tests | Phase 5 nach Review |
+| 5 — Homepage | Abgeschlossen | Editorial Homepage, Anker-Navigation, A11y/Responsive-Tests | Phase 6 nach Review |
 | 5 — Homepage | Offen | — | Homepage implementieren |
 | 6 — Unterseiten | Offen | — | Sieben Unterseiten |
 | 7 — Rechtliche Muster | Offen | — | Demo-Muster und Platzhalter |
@@ -588,3 +589,29 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
   Images-Binding. Kein Homepage-/Unterseiten-Bau, Phase 5 nicht begonnen.
 - **Phase 4: Completed / Abgeschlossen.** Nächster Schritt nach Review
   durch den Projektinhaber: **Phase 5 — Homepage.**
+
+## 16. Phase 5 — Ergebnis (27.12.2026)
+
+- Homepage als Premium Editorial / Contemporary Wunderkammer umgesetzt:
+  Hero mit „Jedes Stück ein Fundstück.“, Brand Introduction, asymmetrisches
+  Bereiche-Raster (Blumen, Hochzeit, Events, Accessoires), dunkle Editorial-
+  Discovery-Sektion, ruhige Trauerfloristik, Atmosphere-Abschluss und
+  Kontakt-CTA. Phase-4-Komponenten wiederverwendet, keine neuen Farben.
+- Bilder: 10 Motive der Phase-2-Bibliothek (Hero ×2, Blumen, Hochzeit,
+  Events, Accessoires, Material/Geschenk, Trauer, Atmosphere) als
+  SVG-Container mit deutschem Alt-Text; Hero eager, Rest lazy.
+- Temporäre Navigation bis Phase 6: Links zeigen auf Homepage-Anker
+  (`/#blumen`, `/#hochzeit`, `/#trauer`, `/#events`, `/#accessoires`,
+  `/#ueber-uns`, `/#kontakt`) statt auf nicht existierende Seiten (kein 404).
+  Impressum/Datenschutz im Footer bis Phase 7 als Muster-Text ohne Link.
+- SEO: eindeutiger Title/Meta, ein H1, Open-Graph-Metadaten, `noindex`
+  bleibt. Keine unbestätigten Telefon-/E-Mail-/Öffnungszeiten-/Preis-/
+  Lieferangaben, kein Formular, kein WhatsApp.
+- Tests: `npm ci`, `npm run check` 0/0/0, `npm run build` erfolgreich.
+  Playwright/Chromium bei 320/375/390/768/1024/1440 px: Overflow 0,
+  keine Console-Fehler, ein H1, Alt-Texte vorhanden. axe WCAG 2.2 AA:
+  0 Verletzungen. Screenshots Desktop/Mobil geprüft.
+- Cloudflare Static Assets unverändert; Production-Deployment wird erst
+  nach Dashboard-/Live-Beleg behauptet.
+- **Phase 5: Completed / Abgeschlossen.** Phase 6 nicht begonnen;
+  nächster Schritt erst nach Review durch den Projektinhaber.
