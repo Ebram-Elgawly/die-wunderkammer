@@ -6,16 +6,22 @@ import { site } from '../data/site';
 interface Props { title:string; description:string; noIndex?:boolean; ogImage?:string }
 const {title,description,noIndex=site.defaultNoIndex,ogImage='/images/hero/hero-signature-still-life.svg'}=Astro.props;
 const pageTitle=title.includes(site.name)?title:`${title} | ${site.name}`;
+const pageSlug=Astro.url.pathname.replace(/^\/|\/$/g,'')||'home';
 ---
 <!doctype html>
 <html lang={site.lang}>
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 58V30a18 18 0 0 1 36 0v28' fill='none' stroke='%232f4034' stroke-width='5'/%3E%3Ccircle cx='32' cy='42' r='7' fill='%239c4221'/%3E%3C/svg%3E" />
 <title>{pageTitle}</title><meta name="description" content={description} />
 {noIndex && <meta name="robots" content="noindex, nofollow" />}
 <meta property="og:type" content="website" /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} /><meta property="og:image" content={ogImage} /><meta property="og:locale" content="de_DE" /><meta name="generator" content={Astro.generator} />
+<script is:inline>document.documentElement.classList.add("js");setTimeout(function(){if(!document.documentElement.classList.contains("motion-ready"))document.documentElement.classList.remove("js")},1500);</script>
 </head>
-<body>
+<body data-page={pageSlug}>
+<div class="wk-progress" aria-hidden="true"></div>
+<div class="wk-cursor" aria-hidden="true"><span>Entdecken</span></div>
+<p class="wk-side-label" aria-hidden="true">Die Wunderkammer — Ravensburg</p>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <Header />
 <main id="inhalt" tabindex="-1"><slot /></main>
@@ -25,4 +31,5 @@ const pageTitle=title.includes(site.name)?title:`${title} | ${site.name}`;
 .skip-link:focus{transform:none}
 main{min-height:50vh}
 </style>
+<script>import "../scripts/motion.ts";</script>
 </body></html>

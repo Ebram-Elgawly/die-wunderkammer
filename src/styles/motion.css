@@ -1,0 +1,153 @@
+/*
+ * Creative Experience — motion system.
+ * Native CSS + Intersection Observer only; no animation library.
+ * Content is visible without JavaScript: initial hidden states exist
+ * solely under html.js, and BaseLayout removes that class if the
+ * motion script does not initialise.
+ */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: wk-page-out 260ms var(--ease-in) both; }
+::view-transition-new(root) { animation: wk-page-in 480ms var(--ease-out) both; }
+@keyframes wk-page-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes wk-page-in { from { opacity: 0; transform: translateY(14px); } }
+.header { view-transition-name: wk-header; }
+.footer { view-transition-name: wk-footer; }
+
+/* ---------- Scroll progress + editorial side label ---------- */
+.wk-progress {
+  position: fixed; inset: 0 auto auto 0; z-index: 70;
+  width: 100%; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, var(--color-clay), var(--color-marigold));
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+.wk-side-label {
+  position: fixed; left: 1.1rem; top: 50%; z-index: 40;
+  transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
+  font: 600 var(--text-xs)/1 var(--font-ui); letter-spacing: .22em;
+  text-transform: uppercase; color: var(--color-muted);
+  opacity: 0; transition: opacity var(--duration-slow) var(--ease-out);
+  pointer-events: none; display: none;
+}
+@media (min-width: 90rem) {
+  .wk-side-label { display: block; }
+  body.is-scrolled .wk-side-label { opacity: .75; }
+}
+.header { transition: box-shadow var(--duration-base) var(--ease-out); }
+body.is-scrolled .header { box-shadow: 0 10px 34px rgb(28 42 33 / .10); }
+
+/* ---------- Reveal system ---------- */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance, 28px)) rotate(var(--reveal-rotate, 0deg));
+  transition:
+    opacity var(--reveal-duration, 760ms) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, 760ms) var(--ease-out) var(--reveal-delay, 0ms),
+    clip-path var(--reveal-duration, 760ms) var(--ease-out) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+html.js [data-reveal="image"] {
+  clip-path: inset(6% 4% 6% 4% round var(--radius-lg));
+  transform: translateY(18px) scale(.985);
+}
+html.js [data-reveal="text"] { --reveal-distance: 20px; }
+html.js [data-reveal].is-visible {
+  opacity: 1; transform: none; clip-path: inset(0 0 0 0 round var(--radius-lg));
+}
+/* Pre-hide below-hero media/cards before the module runs (no flash);
+   the inline fallback in BaseLayout restores visibility if JS fails. */
+html.js:not(.motion-ready) main section:not(.hero) :is(figure, article),
+html.js:not(.motion-ready) main section:not(.hero) h2 { opacity: 0; }
+body[data-page="impressum"] main :is(figure, article, h2),
+body[data-page="datenschutz"] main :is(figure, article, h2) { opacity: 1 !important; }
+
+/* Page personalities */
+body[data-page="blumen-und-straeusse"] [data-reveal] { --reveal-rotate: -.6deg; --reveal-distance: 34px; }
+body[data-page="hochzeitsfloristik"] [data-reveal] { --reveal-duration: 980ms; --reveal-distance: 16px; }
+body[data-page="trauerfloristik"] [data-reveal] { --reveal-duration: 900ms; --reveal-distance: 0px; }
+body[data-page="eventfloristik"] [data-reveal="image"] { clip-path: inset(0 12% 0 12% round var(--radius-lg)); }
+body[data-page="pflanzen-und-accessoires"] [data-reveal] { --reveal-rotate: .8deg; --reveal-distance: 30px; }
+body[data-page="ueber-uns"] [data-reveal="text"] { --reveal-distance: 26px; }
+
+/* Eyebrow rule grows in */
+.eyebrow { display: flex; align-items: center; gap: .8rem; }
+.eyebrow::before {
+  content: ""; width: 2.2rem; height: 1px; flex: none;
+  background: currentColor; transform-origin: 0 50%;
+}
+html.js [data-reveal].eyebrow::before { transform: scaleX(0); transition: transform 700ms var(--ease-out) 120ms; }
+html.js [data-reveal].eyebrow.is-visible::before { transform: scaleX(1); }
+.heading--center .eyebrow, .hero .eyebrow { justify-content: flex-start; }
+
+/* ---------- Cinematic hero (CSS only, immediate) ---------- */
+@keyframes wk-hero-rise { from { transform: translateY(26px); } }
+@keyframes wk-hero-clip { from { clip-path: inset(4% 3% 4% 3% round var(--radius-lg)); } }
+@keyframes wk-hero-arch { from { clip-path: inset(14% 6% 0 6% round var(--radius-arch)); transform: translateY(20px); } }
+@keyframes wk-spin-slow { to { transform: rotate(360deg); } }
+@keyframes wk-drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.hero .eyebrow { animation: wk-hero-rise 700ms var(--ease-out) 60ms both; }
+.hero h1 { animation: wk-hero-rise 900ms var(--ease-out) 160ms both; }
+.hero .claim, .hero .lead { animation: wk-hero-rise 850ms var(--ease-out) 340ms both; }
+.hero .actions, .hero .links { animation: wk-hero-rise 850ms var(--ease-out) 500ms both; }
+.hero .frame { animation: wk-hero-clip 1100ms var(--ease-out) 240ms both; }
+.hero .hero-arch, .hero .arch { animation: wk-hero-arch 1200ms var(--ease-out) 480ms both; }
+body[data-page="trauerfloristik"] .hero :is(.eyebrow,h1,.claim,.lead,.actions,.links,.frame) {
+  animation-duration: 1200ms;
+}
+
+/* ---------- Custom cursor (desktop, fine pointer; native cursor stays) ---------- */
+.wk-cursor {
+  position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none;
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid var(--color-clay);
+  transform: translate(-50%, -50%);
+  opacity: 0; transition: opacity 200ms, width 280ms var(--ease-out),
+    height 280ms var(--ease-out), background-color 280ms, border-color 280ms;
+}
+.wk-cursor span {
+  font: 700 9px/1 var(--font-ui); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--color-paper); opacity: 0; transition: opacity 180ms;
+}
+.wk-cursor.is-active { opacity: 1; }
+.wk-cursor.is-link { width: 52px; height: 52px; background: rgb(156 66 33 / .10); }
+.wk-cursor.is-discover { width: 76px; height: 76px; background: var(--color-clay); border-color: var(--color-clay); }
+.wk-cursor.is-discover span { opacity: 1; }
+.wk-cursor.is-down { width: 26px; height: 26px; }
+@media (hover: none), (pointer: coarse) { .wk-cursor { display: none; } }
+
+/* ---------- Micro-interactions ---------- */
+.text-link { position: relative; }
+.text-link:not([target="_blank"])::after {
+  content: " →"; display: inline-block;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.text-link:not([target="_blank"]):hover::after,
+.text-link:not([target="_blank"]):focus-visible::after { transform: translateX(4px); }
+.footer li a, .legal a { transition: color var(--duration-fast), transform var(--duration-base) var(--ease-out); }
+.footer li a:hover, .legal a:hover { transform: translateX(4px); }
+.footer .wordmark { display: inline-block; transition: letter-spacing var(--duration-slow) var(--ease-out); }
+.footer .wordmark:hover { letter-spacing: .015em; }
+.desktop-nav a:focus-visible::after { right: 0; }
+.mobile-panel:not([hidden]) li { animation: wk-hero-rise 560ms var(--ease-out) both; }
+.mobile-panel:not([hidden]) li:nth-child(2) { animation-delay: 50ms; }
+.mobile-panel:not([hidden]) li:nth-child(3) { animation-delay: 100ms; }
+.mobile-panel:not([hidden]) li:nth-child(4) { animation-delay: 150ms; }
+.mobile-panel:not([hidden]) li:nth-child(5) { animation-delay: 200ms; }
+.mobile-panel:not([hidden]) li:nth-child(6) { animation-delay: 250ms; }
+.mobile-panel:not([hidden]) li:nth-child(7) { animation-delay: 300ms; }
+.mobile-panel:not([hidden]) li:nth-child(8) { animation-delay: 350ms; }
+.mobile-panel:not([hidden]) li:nth-child(9) { animation-delay: 400ms; }
+
+/* ---------- Reduced motion: everything visible, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  html.js [data-reveal],
+  html.js:not(.motion-ready) main section:not(.hero) :is(figure, article, h2) {
+    opacity: 1 !important; transform: none !important; clip-path: none !important;
+  }
+  .hero :is(.eyebrow, h1, .claim, .lead, .actions, .links, .frame),
+  .mobile-panel:not([hidden]) li { animation: none !important; }
+  .wk-cursor, .wk-progress, .wk-side-label { display: none !important; }
+  .eyebrow::before { transform: none !important; }
+}

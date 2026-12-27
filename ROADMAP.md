@@ -326,7 +326,8 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | 4 — Komponenten | Abgeschlossen | Gemeinsame UI, Header/Footer, A11y/Responsive-Tests | Phase 5 nach Review |
 | 5 — Homepage | Abgeschlossen | Editorial Homepage, A11y/Responsive-Tests | Phase 6 nach Review |
 | 6 — Unterseiten | Abgeschlossen | Sieben Unterseiten, finale Navigation, A11y/Responsive-Tests aller Seiten | Phase 7 nach Review |
-| 7 — Rechtliche Muster | Abgeschlossen | Impressum-/Datenschutz-Muster, Image Credits, Legal Launch Checklist | Phase 8 nach Review |
+| 7 — Rechtliche Muster | Abgeschlossen | Impressum-/Datenschutz-Muster, Image Credits, Legal Launch Checklist | Creative Experience nach Review |
+| Creative Experience — Motion & Interaction | Abgeschlossen | Motion-System, Custom Cursor, View Transitions, `docs/MOTION-DESIGN.md` | Phase 8 nach Review |
 | 8 — SEO / A11y / Performance | Offen | — | Audit und Optimierung |
 | 9 — QA | Offen | — | Browser- und Buildtests |
 | 10 — Übergabe | Offen | — | Demo und Launch-Checkliste |
@@ -719,3 +720,59 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
   Kontakt, Hosting-Vertrag/DPA, Bildrechte, Domain, Rechtsprüfung)
   bleiben offen. Phase 8 nicht begonnen; nächster Schritt erst nach
   Review durch den Projektinhaber.
+
+## 19. Creative Experience — Motion & Interaction Design (27.12.2026)
+
+Separate creative phase after approved Phase 7, before Phase 8
+(no renumbering). Architecture: `docs/MOTION-DESIGN.md`. Native CSS,
+Intersection Observer and cross-document View Transitions only —
+**no new dependency** (no GSAP), no tracker/cookie, `noindex` and all
+legal demo warnings unchanged, no copy/business data changed.
+
+- Cinematic hero: staggered transform-only typography rise (LCP-safe),
+  image clip reveal, arch reveal, rotating dashed botanical ring,
+  oversized outlined „Fundstück“ word with parallax, vertical label.
+  Homepage area images are now real links with editorial counters
+  01–04, hover zoom, sheen sweep and cursor-aware drift.
+- Scroll motion system (`src/styles/motion.css`,
+  `src/scripts/motion.ts`): IO reveals with sibling stagger, image
+  clip reveals, subtle parallax, scroll progress bar, side label.
+  Page personalities: Blumen organic, Hochzeit elegant/slow, Trauer
+  opacity-only, Events dramatic clip, Accessoires playful, Über uns
+  typography-led; legal pages excluded entirely.
+- Custom cursor (fine pointers only, native cursor retained):
+  clay ring, expands on links, filled „ENTDECKEN“ disc over linked
+  images. Magnetic buttons (max ±5 px), button sheen, animated
+  text-link arrows, nav underline on hover/focus, mobile-menu stagger.
+- Page transitions via `@view-transition` with named header/footer;
+  unsupported browsers navigate normally.
+- Accessibility: `prefers-reduced-motion` disables transitions,
+  parallax, cursor and reveals (content immediately visible);
+  content is visible without JS (inline fallback + 4 s safety reveal).
+- Tests: `npm ci`, `npm run check` 0/0/0, `npm run build` (11 pages).
+  Playwright/Chromium: 10 routes × 320/375/390/768/1024/1440 px —
+  overflow 0, H1 = 1, `noindex` present, all reveals visible after
+  scroll, no console errors (one pre-existing favicon 404 fixed with
+  an inline SVG arch favicon). axe WCAG 2.2 AA on `/`,
+  `/blumen-und-straeusse/`, `/trauerfloristik/`, `/kontakt/`:
+  0 violations. Cursor ENTDECKEN state, keyboard focus, page
+  transition navigation and browser back verified; reduced-motion
+  emulation: cursor hidden, no hidden content. Screenshots reviewed
+  (hero desktop/mobile, gallery cursor, Accessoires mobile); a
+  hero-arch positioning bug and a literal `&amp;` eyebrow were found
+  visually and fixed.
+- Lighthouse (local production build, simulated throttling, homepage):
+  before mobile Performance 100 / LCP 1.1 s / CLS 0, desktop 73 /
+  LCP 5.5 s (single-run variance); after mobile 96 / LCP 1.1 s /
+  CLS 0, desktop 96 / LCP 1.1 s / CLS 0. Accessibility 100 before and
+  after; Best Practices 96 → 100 (favicon); SEO 66 throughout because
+  the demo is intentionally `noindex`. An intermediate run showed
+  mobile LCP regression from opacity-0 hero keyframes; fixed by
+  transform-only hero entrances and re-measured.
+- Modified: `src/layouts/BaseLayout.astro`, `src/styles/tokens.css`,
+  `src/styles/global.css`, `src/styles/motion.css` (new),
+  `src/scripts/motion.ts` (new), `src/components/ImageFrame.astro`,
+  `src/components/Button.astro`, `src/pages/index.astro`,
+  `docs/MOTION-DESIGN.md` (new), `ROADMAP.md`.
+- **Creative Experience: Completed / Abgeschlossen.** Phase 8 not
+  started; next step only after review by the project owner.

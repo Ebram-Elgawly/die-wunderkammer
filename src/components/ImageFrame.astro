@@ -1,15 +1,18 @@
 ---
-interface Props { src:string; alt:string; ratio?:'portrait'|'editorial'|'wide'|'square'; shape?:'arch'|'rounded'; caption?:string; eager?:boolean; width?:number; height?:number; class?:string }
-const {src,alt,ratio='editorial',shape='rounded',caption,eager=false,width,height,class:className=''}=Astro.props;
+interface Props { src:string; alt:string; ratio?:'portrait'|'editorial'|'wide'|'square'; shape?:'arch'|'rounded'; caption?:string; eager?:boolean; width?:number; height?:number; class?:string; parallax?:string }
+const {src,alt,ratio='editorial',shape='rounded',caption,eager=false,width,height,class:className='',parallax}=Astro.props;
 ---
-<figure class:list={['frame',`frame--${ratio}`,`frame--${shape}`,className]}>
+<figure class:list={['frame',`frame--${ratio}`,`frame--${shape}`,className]} data-parallax={parallax}>
  <img src={src} alt={alt} width={width} height={height} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':undefined} decoding="async" />
  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 <style>
 .frame{margin:0;overflow:hidden;background:var(--color-bg-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
-.frame--arch{border-radius:var(--radius-arch)} .frame img{width:100%;height:100%;object-fit:cover;transition:transform var(--duration-slow) var(--ease-out)}
-.frame:hover img{transform:scale(1.025)}
+.frame--arch{border-radius:var(--radius-arch)} .frame{position:relative}
+.frame img{width:100%;height:100%;object-fit:cover;transform:translate3d(var(--tilt-x,0px),calc(var(--tilt-y,0px) + var(--parallax,0px)),0) scale(var(--img-scale,1.04));transition:transform 900ms var(--ease-out)}
+.frame:hover{--img-scale:1.085}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgb(255 253 248/.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform 1100ms var(--ease-out)}
+.frame:hover::after{transform:translateX(120%)}
 .frame--portrait{aspect-ratio:var(--ratio-portrait)} .frame--editorial{aspect-ratio:var(--ratio-editorial)} .frame--wide{aspect-ratio:var(--ratio-wide)} .frame--square{aspect-ratio:var(--ratio-square)}
 figcaption{padding:var(--space-3) var(--space-4);background:var(--color-bg-raised);font-size:var(--text-sm);color:var(--color-text-muted)}
 .frame:has(figcaption){display:flex;flex-direction:column}.frame:has(figcaption) img{flex:1;min-height:0}

@@ -4,6 +4,7 @@
  * Component styles arrive in Phase 4; no homepage design lives here.
  */
 @import "./tokens.css";
+@import "./motion.css";
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
