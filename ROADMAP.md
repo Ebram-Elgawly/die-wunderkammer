@@ -75,6 +75,8 @@ Aufgaben:
 ### Phase 1 — Brand Direction und Designsystem
 **Verantwortlich:** عربي
 
+**Status: Abgeschlossen (27.12.2026)** — siehe Abschnitt 12.
+
 Aufgaben:
 - Premium Editorial / Modern Botanical Boutique als Designrichtung ausarbeiten.
 - Farb-, Typografie-, Abstands-, Raster-, Radius- und Schatten-Tokens festlegen.
@@ -316,7 +318,7 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 |---|---|---|---|
 | Roadmap | In Arbeit | Initiale Projektplanung | Repository-Basis prüfen |
 | 0 — Projektgrundlage | Abgeschlossen | `eda983786853f48337e57f0e3b7d97bfd4a6d569` | Phase 1 nach Review |
-| 1 — Designsystem | Offen | — | Nach Phase 0 |
+| 1 — Designsystem | Abgeschlossen | `cb179cae9e77c5d9c393afc12cfe8f6c84bfa908` | Phase 2 nach Review |
 | 2 — KI-Bildproduktion | Offen | — | Art Direction festlegen |
 | 3 — Inhalte & IA | Offen | — | Seiten und deutsche Texte |
 | 4 — Komponenten | Offen | — | Gemeinsame UI bauen |
@@ -397,3 +399,61 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 - **Phase 0: Completed / Abgeschlossen.**
 - Nächster Schritt nach Review durch den Projektinhaber:
   **Phase 1 — Brand Direction und Designsystem.** Nicht vorzeitig begonnen.
+
+## 12. Phase 1 — Ergebnis (27.12.2026)
+
+### Geprüfte Richtungen und Entscheidung
+- **A — Modern Botanical Editorial:** hochwertig und ruhig, aber
+  austauschbar; die „Wunder"-Seite des Namens bleibt schwach.
+- **B — Contemporary Wunderkammer (gewählt):** kuratierte
+  Entdeckungskammer, editoriale Ordnung mit gezielten Brüchen;
+  trägt Floristik und Lifestyle/Geschenke gleichberechtigt und
+  differenziert von generischen Floristik-Websites.
+- **C — Artistic Floral Boutique:** galerieartig und premium,
+  aber zu kühl für Hochzeit/Trauer und die florale Sinnlichkeit.
+- Vollständige Begründung: `docs/BRAND-DIRECTION.md`.
+
+### Designsystem
+- Farben: Warm Ivory `#F7F3EC`, Paper `#FFFDF8`, Ink `#1E2420`,
+  Botanical Green `#2F4034`, Deep Green `#1C2A21`, Sage `#DCE5D8`,
+  Clay `#9C4221`, Berry `#7A2E3F`, Marigold `#C77414`,
+  Muted Copper `#B08D57` (nur grafisch), Copper Text `#7A5A33`,
+  Dusty Rose `#D8B7AC` (sparsam, nie Text auf Hell).
+- Typografie: Fraunces (Display/Headings) + Manrope (Body/UI),
+  beide SIL OFL 1.1; Selbst-Hosting als WOFF2 in späterer Phase,
+  keine externen Font-Requests.
+- Tokens in `src/styles/tokens.css` (Farben, Typografie, Abstände,
+  Container/Raster/Breakpoints, Bild-Ratios, Radius inkl. Arch-Form,
+  Schatten, Motion, Touch-Ziel 48 px); `src/styles/global.css`
+  nutzt ausschließlich Tokens.
+- Komponenten-Regeln (Buttons, Links, Cards, Bilder, Navigation,
+  Headings, Badges, Formulare, Footer) und Image Art Direction für
+  Phase 2: `docs/DESIGN-SYSTEM.md` und `docs/BRAND-DIRECTION.md`.
+- Keine Homepage, keine Bilder, keine Komponenten gebaut (Phase 2/4/5).
+
+### Accessibility
+- Kontraste berechnet (WCAG 2.2 AA): Ink/Ivory 14.29:1,
+  Muted/Ivory 5.41:1, Clay/Ivory 5.91:1, Copper-Text/Ivory 5.69:1,
+  Ivory/Deep 13.54:1, Paper/Botanical 10.85:1; Copper/Marigold
+  auf Hell nur groß/grafisch, Dusty Rose auf Hell als Text verboten.
+- Fließtext ≥ 16 px, Fokus 3 px Clay, Touch-Ziele ≥ 48 px,
+  Reduced Motion, Zustände nie nur über Farbe.
+
+### Tests
+- `npm run check`: erfolgreich, 0 Fehler / 0 Warnungen / 0 Hinweise.
+- `npm run build`: erfolgreich, 2 statische Seiten; Tokens im
+  Build-Output verifiziert (`--color-botanical`), `lang="de"` und
+  `noindex` unverändert.
+- Kein Browser-/Designtest, weil Phase 1 kein Seiten-Design enthält.
+
+### Commits
+- Designsystem: `cb179cae9e77c5d9c393afc12cfe8f6c84bfa908`
+  („feat: establish brand direction and design system (phase 1)“),
+  direkt auf `main`, keine Branches/PRs.
+- Dieses Roadmap-Update folgt als eigener Docs-Commit.
+
+### Status und nächster Schritt
+- **Phase 1: Completed / Abgeschlossen.**
+- Nächster Schritt nach Review durch den Projektinhaber:
+  **Phase 2 — KI-Bildproduktion und Asset-Bibliothek.**
+  Nicht vorzeitig begonnen.
