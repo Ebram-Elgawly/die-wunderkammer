@@ -30,20 +30,21 @@
 }
 @media (min-width: 90rem) {
   .wk-side-label { display: block; }
-  body.is-scrolled .wk-side-label { opacity: .75; }
+  body.is-scrolled .wk-side-label { opacity: 1; }
 }
 .header { transition: box-shadow var(--duration-base) var(--ease-out); }
 body.is-scrolled .header { box-shadow: 0 10px 34px rgb(28 42 33 / .10); }
 
 /* ---------- Reveal system ---------- */
+/* Transform/clip only — never fade text opacity, so contrast stays
+   at its final, audited value during every animation state
+   (Phase 9 fix for the transient contrast finding from Phase 8). */
 html.js [data-reveal] {
-  opacity: 0;
   transform: translateY(var(--reveal-distance, 28px)) rotate(var(--reveal-rotate, 0deg));
   transition:
-    opacity var(--reveal-duration, 760ms) var(--ease-out) var(--reveal-delay, 0ms),
     transform var(--reveal-duration, 760ms) var(--ease-out) var(--reveal-delay, 0ms),
     clip-path var(--reveal-duration, 760ms) var(--ease-out) var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
+  will-change: transform;
 }
 html.js [data-reveal="image"] {
   clip-path: inset(6% 4% 6% 4% round var(--radius-lg));
@@ -51,19 +52,13 @@ html.js [data-reveal="image"] {
 }
 html.js [data-reveal="text"] { --reveal-distance: 20px; }
 html.js [data-reveal].is-visible {
-  opacity: 1; transform: none; clip-path: inset(0 0 0 0 round var(--radius-lg));
+  transform: none; clip-path: inset(0 0 0 0 round var(--radius-lg));
 }
-/* Pre-hide below-hero media/cards before the module runs (no flash);
-   the inline fallback in BaseLayout restores visibility if JS fails. */
-html.js:not(.motion-ready) main section:not(.hero) :is(figure, article),
-html.js:not(.motion-ready) main section:not(.hero) h2 { opacity: 0; }
-body[data-page="impressum"] main :is(figure, article, h2),
-body[data-page="datenschutz"] main :is(figure, article, h2) { opacity: 1 !important; }
 
 /* Page personalities */
 body[data-page="blumen-und-straeusse"] [data-reveal] { --reveal-rotate: -.6deg; --reveal-distance: 34px; }
 body[data-page="hochzeitsfloristik"] [data-reveal] { --reveal-duration: 980ms; --reveal-distance: 16px; }
-body[data-page="trauerfloristik"] [data-reveal] { --reveal-duration: 900ms; --reveal-distance: 0px; }
+body[data-page="trauerfloristik"] [data-reveal] { --reveal-duration: 900ms; --reveal-distance: 6px; }
 body[data-page="eventfloristik"] [data-reveal="image"] { clip-path: inset(0 12% 0 12% round var(--radius-lg)); }
 body[data-page="pflanzen-und-accessoires"] [data-reveal] { --reveal-rotate: .8deg; --reveal-distance: 30px; }
 body[data-page="ueber-uns"] [data-reveal="text"] { --reveal-distance: 26px; }
@@ -142,8 +137,7 @@ body[data-page="trauerfloristik"] .hero :is(.eyebrow,h1,.claim,.lead,.actions,.l
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-  html.js [data-reveal],
-  html.js:not(.motion-ready) main section:not(.hero) :is(figure, article, h2) {
+  html.js [data-reveal] {
     opacity: 1 !important; transform: none !important; clip-path: none !important;
   }
   .hero :is(.eyebrow, h1, .claim, .lead, .actions, .links, .frame),

@@ -819,3 +819,54 @@ legal demo warnings unchanged, no copy/business data changed.
   Inhaber-Review als Demo; öffentlicher Launch bleibt durch
   Betreiber-/Rechts-/Bildrechte-/Domain-Punkte blockiert
   (`docs/LAUNCH-READINESS-CHECKLIST.md`). Phase 9 nicht begonnen.
+
+## 21. Phase 9 — Ergebnis (27.12.2026)
+
+- Finale QA vor Inhaber-Präsentation; Bericht:
+  `docs/PHASE-9-QA-REPORT.md`, Übergabe (Deutsch):
+  `docs/OWNER-HANDOVER.md`. Kein Redesign, keine neuen Features,
+  Demo-`noindex` und Muster-Warnungen unverändert.
+- Cross-Browser (Playwright, alle 10 Routen + 404): Chromium 161,
+  Firefox 162 und WebKit 27.2 ohne Overflow (320–1440 px),
+  Console-Fehler oder fehlgeschlagene Requests; mobiles Menü mit
+  Fokusfalle/Escape/Fokus-Rückgabe, Back/Forward und 404 in allen
+  drei Engines OK. **Echtes Safari/iOS nicht getestet** (kein
+  macOS/iOS in der Umgebung) — WebKit ist nur die Engine-Familie.
+- Fixes: (1) Transienter Kontrast-Verstoß während Reveal
+  (Phase-8-Restbefund, in Firefox mit 7 axe-Knoten reproduziert)
+  strukturell behoben — Reveals animieren nur noch
+  `transform`/`clip-path`, Text-Opacity bleibt 1, Pre-Hide
+  entfernt, Trauerfloristik 6-px-Bewegung statt Fade,
+  Side-Label-Opacity 1; axe während der Animation jetzt 0
+  Verstöße in drei Engines. (2) Berührungsziele unter 44 px
+  (Textlinks 22 px, Breadcrumb 19 px, Wordmarks 26–32 px) auf
+  ≥ 44 px angehoben, Nachmessung sauber.
+- Accessibility: axe WCAG 2.2 AA 0 Verstöße (alle Routen
+  Chromium; Home/Accessoires/Kontakt Firefox/WebKit), Tastatur-
+  Reihenfolge und 3-px-Fokus verifiziert, Reduced Motion und
+  No-JS-Sichtbarkeit verifiziert. VoiceOver/NVDA, physische
+  Geräte und 200-%-Zoom **nicht getestet** (Checkliste im
+  QA-Bericht).
+- Bilder: 16 KI-Bilder, 3.267 KiB als SVG-Container vs.
+  2.446 KiB WebP (25,1 % Base64-Overhead). Extraktion per
+  Connector unmöglich (nur UTF-8); getestetes Launch-Skript
+  `scripts/extract-webp.mjs` bereitgestellt (Dry-Run/`--write`,
+  an Kopie verifiziert). Bildrechte weiter offen.
+- Lighthouse (Lab): Home mobil Performance 99 / A11y 100 / BP 100
+  / SEO 66 (beabsichtigtes `noindex`), LCP 1,1 s, CLS 0;
+  Blumen/Hochzeit/Kontakt mobil 99–100, Desktop 98–100.
+  Keine Regression vs. Phase 8. INP ohne Felddaten nicht
+  verifiziert.
+- Tests: `npm ci`, `npm run check` 0/0/0, `npm run build`
+  (11 Seiten), Wrangler Dry Run erfolgreich.
+- Geändert: `src/styles/motion.css`,
+  `src/components/TextLink.astro`,
+  `src/components/Breadcrumbs.astro`,
+  `src/components/Header.astro`, `src/components/Footer.astro`,
+  `scripts/extract-webp.mjs` (neu), `docs/OWNER-HANDOVER.md`
+  (neu), `docs/PHASE-9-QA-REPORT.md` (neu), `ROADMAP.md`.
+- **Phase 9: Completed / Abgeschlossen.** Bereit für
+  Inhaber-Präsentation als Demo; öffentlicher Launch bleibt
+  durch Inhaber-/Rechts-/Bildrechte-/Domain-Punkte blockiert
+  (`docs/OWNER-HANDOVER.md` Abschnitt D). Keine weitere Phase
+  ohne ausdrückliche Freigabe.
