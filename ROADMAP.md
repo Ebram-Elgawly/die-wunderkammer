@@ -319,7 +319,7 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | Roadmap | In Arbeit | Initiale Projektplanung | Repository-Basis prüfen |
 | 0 — Projektgrundlage | Abgeschlossen | `eda983786853f48337e57f0e3b7d97bfd4a6d569` | Phase 1 nach Review |
 | 1 — Designsystem | Abgeschlossen | `cb179cae9e77c5d9c393afc12cfe8f6c84bfa908` | Phase 2 nach Review |
-| 2 — KI-Bildproduktion | Offen | — | Art Direction festlegen |
+| 2 — KI-Bildproduktion | Abgeschlossen | 16 KI-Bilder, `docs/IMAGE-ASSETS.md` | Phase 3 nach Review |
 | 3 — Inhalte & IA | Offen | — | Seiten und deutsche Texte |
 | 4 — Komponenten | Offen | — | Gemeinsame UI bauen |
 | 5 — Homepage | Offen | — | Homepage implementieren |
@@ -456,4 +456,23 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 - **Phase 1: Completed / Abgeschlossen.**
 - Nächster Schritt nach Review durch den Projektinhaber:
   **Phase 2 — KI-Bildproduktion und Asset-Bibliothek.**
-  Nicht vorzeitig begonnen.
+
+## 13. Phase 2 — Ergebnis (27.12.2026)
+
+- 16 eigens KI-generierte Bilder nach Art Direction B (Contemporary
+  Wunderkammer): Hero 2, Blumen 3, Hochzeit 2, Trauer 2, Events 2,
+  Pflanzen & Accessoires 3, Atmosphäre 2.
+- Ablage: `public/images/{hero,flowers,wedding,sympathy,events,
+  plants-accessories,atmosphere}/` als optimierte WebP (Qualität 82,
+  gesamt ca. 2,4 MB) in SVG-Containern, weil der GitHub-Connector
+  nur UTF-8-Text überträgt; Extraktion zu `.webp` vor Launch möglich.
+- Dokumentation mit Maßen, Ratios, Größen und deutschen Alt-Texten:
+  `docs/IMAGE-ASSETS.md`; Übersicht: `docs/assets/image-contact-sheet.svg`.
+- Qualitätsprüfung: jedes Bild einzeln + Contact Sheet; keine
+  Deformationen, Personen, Hände, Texte, Logos oder Marken; keine
+  Nachgenerierung nötig. Bilder sind visuelles Konzept, keine echten
+  Laden-/Team-/Kundenfotos und keine Produktverfügbarkeits-Behauptung.
+- Tests: Bilddateien dekodiert/geprüft (Maße, Größen, SVG-Struktur);
+  kein Seiten-/Komponentenbau (Phase 3/4/5 nicht begonnen).
+- **Phase 2: Completed / Abgeschlossen.** Nächster Schritt nach
+  Review: **Phase 3 — Informationsarchitektur und Inhalte.**
