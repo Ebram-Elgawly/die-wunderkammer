@@ -1,0 +1,115 @@
+/*
+ * Die Wunderkammer — Design Tokens (Phase 1)
+ * Direction: Contemporary Wunderkammer.
+ * Single source of truth for colour, type, space, layout, radius and shadow.
+ * Component rules live in docs/DESIGN-SYSTEM.md; do not hard-code values
+ * in components when a token exists.
+ */
+:root {
+  /* Colour — primitives */
+  --color-ivory: #f7f3ec;
+  --color-paper: #fffdf8;
+  --color-ink: #1e2420;
+  --color-botanical: #2f4034;
+  --color-deep: #1c2a21;
+  --color-sage: #dce5d8;
+  --color-copper: #b08d57;        /* decorative / large elements only */
+  --color-copper-text: #7a5a33;   /* AA-safe copper for text on light */
+  --color-dusty-rose: #d8b7ac;    /* sparing accent, never body text on light */
+  --color-clay: #9c4221;
+  --color-marigold: #c77414;      /* large/graphic accent only on light */
+  --color-berry: #7a2e3f;
+  --color-muted: #5b665e;
+  --color-line: #d8d2c4;
+  --color-line-strong: #8a948a;
+
+  /* Colour — semantic roles */
+  --color-bg: var(--color-ivory);
+  --color-bg-raised: var(--color-paper);
+  --color-bg-inverse: var(--color-deep);
+  --color-bg-soft: var(--color-sage);
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-muted);
+  --color-text-inverse: var(--color-ivory);
+  --color-heading: var(--color-deep);
+  --color-primary: var(--color-botanical);
+  --color-primary-hover: var(--color-deep);
+  --color-on-primary: var(--color-paper);
+  --color-accent: var(--color-clay);
+  --color-accent-soft: var(--color-dusty-rose);
+  --color-link: var(--color-botanical);
+  --color-link-hover: var(--color-clay);
+  --color-border: var(--color-line);
+  --color-border-strong: var(--color-line-strong);
+  --color-focus: var(--color-clay);
+  --color-success: #276749;
+  --color-error: #a61c1c;
+  --color-warning: #7a4d00;
+  --color-info: #245a7a;
+
+  /* Typography — Fraunces (display) + Manrope (text/UI), both OFL 1.1.
+     Font files are self-hosted in a later phase; stacks fall back safely. */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-heading: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+  --text-3xl: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem);
+  --text-display: clamp(2.75rem, 1.9rem + 4.2vw, 5.5rem);
+  --leading-tight: 1.05;
+  --leading-heading: 1.15;
+  --leading-body: 1.65;
+  --leading-ui: 1.4;
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-eyebrow: 0.14em;
+  --measure: 68ch;
+
+  /* Space — 4px base */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem;
+  --space-7: 3rem; --space-8: 4rem; --space-9: 6rem; --space-10: 8rem;
+  --space-section: clamp(4rem, 3rem + 6vw, 8rem);
+  --space-gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Layout */
+  --container-narrow: 46rem;
+  --container-content: 72rem;
+  --container-wide: 90rem;
+  --grid-columns-mobile: 4;
+  --grid-columns-tablet: 8;
+  --grid-columns-desktop: 12;
+  --grid-gap: clamp(1rem, 2.5vw, 2rem);
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --ratio-portrait: 4 / 5;
+  --ratio-editorial: 3 / 2;
+  --ratio-wide: 16 / 10;
+  --ratio-square: 1 / 1;
+
+  /* Shape, depth, motion */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px var(--radius-md) var(--radius-md);
+  --shadow-sm: 0 1px 2px rgb(28 42 33 / 0.08);
+  --shadow-md: 0 12px 32px rgb(28 42 33 / 0.14);
+  --shadow-lg: 0 24px 64px rgb(28 42 33 / 0.18);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 560ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --touch-target: 3rem;
+}
