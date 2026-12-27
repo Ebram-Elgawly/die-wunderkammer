@@ -870,3 +870,51 @@ legal demo warnings unchanged, no copy/business data changed.
   durch Inhaber-/Rechts-/Bildrechte-/Domain-Punkte blockiert
   (`docs/OWNER-HANDOVER.md` Abschnitt D). Keine weitere Phase
   ohne ausdrückliche Freigabe.
+
+## 22. Security Hardening — Ergebnis (27.12.2026)
+
+- Umfassender Security-Audit (Code, Konfiguration, Lockfile, Build,
+  Live-Header); Berichte: `docs/SECURITY-AUDIT-REPORT.md`,
+  `docs/SECURITY-THREAT-MODEL.md`, `docs/SECURITY-OPERATIONS.md`,
+  `docs/SECURITY-CHECKLIST.md`. Kein Redesign, Demo-`noindex` und
+  Muster-Warnungen unverändert, keine neue Infrastruktur.
+- Hauptfix: CSP ohne `'unsafe-inline'`/`'unsafe-eval'`/Wildcards/`data:`
+  (`default-src 'none'`, Scripts nur `'self'` + SHA-256-Hash für den
+  einen Inline-Boot-Script, Styles nur `'self'`, `connect-src 'none'`,
+  `form-action 'none'`, `frame-ancestors 'none'`). Ermöglicht durch
+  `inlineStylesheets: 'never'` + `assetsInlineLimit: 0` und lokales
+  `/favicon.svg`. Zusätzlich HSTS (1 Jahr, includeSubDomains, kein
+  Preload auf geteilter Domain), COOP/CORP `same-origin`, erweiterte
+  Permissions-Policy (19 Features aus). `upgrade-insecure-requests`
+  getestet und verworfen (bricht HTTP-Previews in WebKit).
+- Supply-Chain: alle Abhängigkeiten exakt gepinnt (Astro 7.5.3,
+  @astrojs/check 0.9.12, TypeScript 6.0.3, Wrangler 4.177.0),
+  `.npmrc` (`save-exact`, `engine-strict`), Dependabot (wöchentlich).
+  `npm audit` in der Umgebung policy-blockiert (403); OSV-Scan aller
+  450 Pakete: nur `css-what`/`domutils` (Build-Zeit via SVGO, kein
+  Besucher-Code), Fix erst mit künftigen Major-Versionen möglich.
+- Secrets-Scan ohne Funde; keine `.env`/Workflows/Actions-Secrets;
+  live `/.env` und `/ROADMAP.md` → 404. GitHub Secret Scanning und
+  Branch Protection sind Inhaber-Aufgaben (nicht verifiziert).
+- Privacy: keine Cookies/Storage/Analytics/externen Requests;
+  Google Maps nur per Klick; Cloudflare-NEL-Header beobachtet.
+  Keine DSGVO-Konformitätsaussage; Rechtstexte bleiben Muster.
+- Neues Gate `npm run security:check`
+  (`scripts/check-security.mjs`): CSP/Header-Pflichten, Inline-Verbot
+  außer Hash, keine externen Ressourcen, keine internen Dateien in
+  `dist/`, `noindex` überall.
+- Tests: `npm ci`, `npm run check` 0/0/0, `npm run build` (11 Seiten),
+  `security:check` OK, Wrangler Dry Run OK; Browser gegen
+  `wrangler dev` mit echten Headern: Chromium 161/Firefox 162/
+  WebKit 27.2 × 11 Routen ohne CSP-Verstöße/Console-Fehler,
+  Menü/Motion OK. Echtes Safari/iOS nicht getestet.
+- Geändert: `public/_headers`, `public/favicon.svg` (neu),
+  `astro.config.mjs`, `src/layouts/BaseLayout.astro`, `package.json`,
+  `package-lock.json`, `.npmrc` (neu), `.github/dependabot.yml` (neu),
+  `scripts/check-security.mjs` (neu), vier Security-Docs (neu),
+  `ROADMAP.md`.
+- **Security Hardening: Completed — Remaining Risks Documented.**
+  Keine kritischen/hohen Funde. Restrisiken: Konto-Sicherheit
+  (GitHub/Cloudflare), Build-Zeit-Abhängigkeiten, Launch-Blocker
+  (Recht, Bildrechte, Domain, Indexierung). Keine weitere Phase
+  ohne ausdrückliche Freigabe.
