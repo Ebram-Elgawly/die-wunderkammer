@@ -65,8 +65,14 @@ nicht Teil der Roadmap).
 - **Styles:** `src/styles/global.css` enthält nur Reset, lesbare Defaults,
   sichtbaren Fokus und `prefers-reduced-motion`. Farben/Typografie/Tokens
   sind Phase 1; die zwei neutralen Basiswerte sind keine Designentscheidung.
-- **Deployment:** bewusst offen (Launch-Blocker). `dist/` ist rein statisch
-  und hostingunabhängig; kein Anbieter wird in Phase 0 festgeschrieben.
+- **Deployment (Phase-2-Fix, 27.12.2026):** Cloudflare Workers Static
+  Assets ohne Adapter/SSR/KV/Images. `wrangler.jsonc` (`name:
+  die-wunderkammer`, `assets.directory: ./dist`, `not_found_handling:
+  404-page`), Wrangler 4.177.0 exakt als devDependency gepinnt.
+  Workers Builds: Build `npm run build`, Deploy `npx wrangler deploy`,
+  Preview `npx wrangler preview`; lokales Ansehen via `npm run preview`
+  (`wrangler dev`). Domain/Launch bleiben Launch-Blocker bis zur
+  Inhaberbestätigung.
 
 ## 4. Konventionen
 
@@ -102,7 +108,8 @@ npm install
 npm run dev      # http://localhost:4321
 npm run check    # astro check (TypeScript strict)
 npm run build    # statischer Build nach dist/
-npm run preview
+npm run preview   # Build + wrangler dev (lokal wie Cloudflare)
+npm run deploy    # Build + wrangler deploy
 ```
 
 Phase-0-Prüfung: `npm install`, `npm run check` und `npm run build`

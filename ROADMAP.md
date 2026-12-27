@@ -319,7 +319,7 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | Roadmap | In Arbeit | Initiale Projektplanung | Repository-Basis prüfen |
 | 0 — Projektgrundlage | Abgeschlossen | `eda983786853f48337e57f0e3b7d97bfd4a6d569` | Phase 1 nach Review |
 | 1 — Designsystem | Abgeschlossen | `cb179cae9e77c5d9c393afc12cfe8f6c84bfa908` | Phase 2 nach Review |
-| 2 — KI-Bildproduktion | Abgeschlossen | 16 KI-Bilder, `docs/IMAGE-ASSETS.md` | Phase 3 nach Review |
+| 2 — KI-Bildproduktion | Abgeschlossen | 16 KI-Bilder, `docs/IMAGE-ASSETS.md`; Cloudflare-Static-Assets-Fix | Phase 3 nach Review |
 | 3 — Inhalte & IA | Offen | — | Seiten und deutsche Texte |
 | 4 — Komponenten | Offen | — | Gemeinsame UI bauen |
 | 5 — Homepage | Offen | — | Homepage implementieren |
@@ -476,3 +476,44 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
   kein Seiten-/Komponentenbau (Phase 3/4/5 nicht begonnen).
 - **Phase 2: Completed / Abgeschlossen.** Nächster Schritt nach
   Review: **Phase 3 — Informationsarchitektur und Inhalte.**
+
+### Phase 2 — Cloudflare-Deployment-Fix (27.12.2026)
+
+- Ursache des Build-Fehlers `Missing entry-point to Worker script or to
+  assets directory`: Es gab keine Wrangler-Konfiguration; Astro selbst
+  baute korrekt statisch nach `dist/`. Kein Cloudflare-Adapter, SSR, KV-
+  oder Images-Binding wurde hinzugefügt (im Repo nicht vorhanden).
+- Neu: `wrangler.jsonc` mit `name: die-wunderkammer`,
+  `compatibility_date: 2026-12-27`, `assets.directory: ./dist` und
+  `not_found_handling: 404-page`. Wrangler **4.177.0** exakt als
+  devDependency gepinnt; Scripts `deploy` (Build + `wrangler deploy`)
+  und `preview` (Build + `wrangler dev`, lokal). `.wrangler/` und
+  `.dev.vars*` sind ignoriert.
+- Cloudflare Workers Builds (Dashboard, vom Inhaber zu prüfen):
+  Production branch `main`, Root `/`, Build command `npm run build`,
+  Deploy command `npx wrangler deploy`, Preview command
+  `npx wrangler preview` (Cloudflare Preview für Nicht-Production-
+  Branches; lokal ist `wrangler dev` richtig). Dashboard-Einstellungen
+  wurden von hier aus nicht verändert.
+- Tests ausgeführt: `npm ci` erfolgreich, `npm run check` 0/0/0,
+  `npm run build` erfolgreich (`dist/index.html`, `dist/404.html`,
+  16 Bilder, `robots.txt`), `npx wrangler deploy --dry-run`
+  erfolgreich (Assets gelesen, keine Bindings). Dry Run ist kein
+  erfolgreiches Production-Deployment; der Push auf `main` löst den
+  Workers-Builds-Lauf aus, dessen Ergebnis im Dashboard zu prüfen ist.
+- Dependency-Audit: `npm audit` ist in dieser Ausführungsumgebung durch
+  Registry-Policy blockiert (403), daher kein Audit-Ergebnis behauptet.
+  Ersatzprüfung via OSV über alle Lockfile-Pakete: verwundbar sind
+  `css-what@7.0.0` und `domutils@3.2.2` (transitiv über
+  `astro > svgo > css-select`, nur Build-Zeit, kein Runtime-Code im
+  statischen Output; keine untrusted SVG-/CSS-Eingaben im Projekt).
+  Fixes existieren erst in neuen Major-Versionen (`css-what` 8.1.0,
+  `domutils` 4.1.0), die `svgo@4.1.0`/`css-select@6.0.0` noch nicht
+  zulassen; kein `audit fix --force` und keine inkompatiblen Overrides.
+  Direkt-Dependencies sind aktuell (Astro 7.5.3, Check 0.9.12,
+  TypeScript 6.0.3; TypeScript 7 wäre ein Major-Upgrade).
+- Bildbibliothek erneut verifiziert: 16 AI-generierte Bilder
+  (Hero 2, Blumen 3, Hochzeit 2, Trauer 2, Events 2,
+  Pflanzen & Accessoires 3, Atmosphäre 2), WebP in SVG-Containern,
+  dokumentiert in `docs/IMAGE-ASSETS.md`. Keine Seiten/Komponenten
+  gebaut, Phase 3 nicht begonnen.

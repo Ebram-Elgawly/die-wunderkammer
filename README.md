@@ -4,8 +4,9 @@ Hochwertige, responsive Multi-Page-Website für Die Wunderkammer in Ravensburg
 (Floristik, Pflanzen, ausgewählte Wohnaccessoires und Lifestyle-Produkte).
 
 Die verbindliche Projektplanung steht in [`ROADMAP.md`](ROADMAP.md). Der
-aktuelle Stand ist **Phase 0 — Repository- und Projektgrundlage**: technische
-Basis ohne Homepage-Design, ohne Bilder und ohne veröffentlichte Geschäftsdaten.
+aktuelle Stand ist **Phase 2 — KI-Bildproduktion und Asset-Bibliothek**:
+Designsystem und 16 dokumentierte KI-Bilder sind vorhanden, aber noch kein
+Homepage-Design und keine veröffentlichten Geschäftsdaten.
 Die Demo bleibt bis zur Inhaberbestätigung `noindex`.
 
 ## Tech Stack
@@ -29,7 +30,8 @@ npm install     # Abhängigkeiten installieren
 npm run dev     # Entwicklungsserver (http://localhost:4321)
 npm run check   # TypeScript-/Astro-Prüfung
 npm run build   # Produktions-Build nach dist/
-npm run preview # Build lokal ansehen
+npm run preview # Build erzeugen und wie auf Cloudflare lokal ansehen (wrangler dev)
+npm run deploy  # Build erzeugen und mit Wrangler deployen
 ```
 
 ## Projektstruktur
@@ -52,9 +54,22 @@ Routen, Datenhaltung, Bild- und SEO-Regeln sowie die verbindlichen
 Wahrheitsregeln aus der Roadmap (keine erfundenen Geschäftsdaten, Platzhalter
 sichtbar kennzeichnen, KI-Bilder nie als echte Aufnahmen ausgeben).
 
-## Deployment
+## Deployment (Cloudflare Workers Static Assets)
 
-Noch nicht eingerichtet. Domain-, Hosting- und Deployment-Verantwortung sind
-Launch-Blocker in der Roadmap und werden erst nach Inhaberbestätigung
-festgelegt. Der Build erzeugt ein rein statisches `dist/`, das auf jedem
-statischen Hosting (EU) laufen kann.
+Das Projekt bleibt rein statisch (`output: "static"`), ohne Cloudflare-
+Adapter, SSR, KV oder Images-Bindings. `wrangler.jsonc` zeigt mit
+`assets.directory` auf `./dist`; Wrangler ist als devDependency exakt
+gepinnt (4.177.0), damit Workers Builds dieselbe Version nutzt.
+
+Cloudflare Workers Builds:
+
+- Production branch: `main`
+- Root directory: `/`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Preview command: `npx wrangler preview` (erzeugt eine Cloudflare Preview
+  für Nicht-Production-Branches; nicht mit lokalem `wrangler dev` verwechseln)
+
+Lokal prüft `npx wrangler deploy --dry-run` die Konfiguration, ohne zu
+deployen. Domain-, Hosting- und Launch-Verantwortung bleiben bis zur
+Inhaberbestätigung offen; die Demo bleibt `noindex`.

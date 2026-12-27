@@ -1,1 +1,26 @@
-{"dependencies":{"astro":"^7.5.3"},"devDependencies":{"@astrojs/check":"^0.9.12","typescript":"^6.0.3"},"engines":{"node":">=22.23.4","npm":">=9.6.5"},"name":"die-wunderkammer","private":true,"scripts":{"astro":"astro","build":"astro build","check":"astro check","dev":"astro dev","preview":"astro preview"},"type":"module","version":"0.1.0"}
+{
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "wrangler": "4.177.0"
+  },
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
+  },
+  "name": "die-wunderkammer",
+  "private": true,
+  "scripts": {
+    "astro": "astro",
+    "build": "astro build",
+    "check": "astro check",
+    "deploy": "npm run build && wrangler deploy",
+    "dev": "astro dev",
+    "preview": "npm run build && wrangler dev"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
