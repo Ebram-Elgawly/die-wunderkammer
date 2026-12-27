@@ -1,0 +1,328 @@
+# Die Wunderkammer — Projekt-Roadmap
+
+> **Zweck:** Diese Roadmap ist die zentrale Arbeitsgrundlage für das gesamte Website-Projekt. Sie beschreibt Umfang, Reihenfolge, Zuständigkeiten und Abnahmekriterien.
+>
+> **Arbeitsmodus:** Alle Änderungen werden direkt auf `main` committed. Keine Feature-Branches und keine Pull Requests, sofern der Projektinhaber nichts anderes vorgibt.
+
+## 1. Projektziel
+
+Wir entwickeln eine hochwertige, responsive **Multi-Page-Website** für Die Wunderkammer in Ravensburg. Die Website soll den Charakter des Geschäfts — Floristik, Pflanzen, ausgewählte Wohnaccessoires und Lifestyle-Produkte — digital übersetzen und Besucher zu einer Kontaktaufnahme oder einem Besuch im Geschäft führen.
+
+**Gestalterische Leitidee:** Premium Editorial / Modern Botanical Boutique. Die Website soll ausdrucksstark, hochwertig und eigenständig wirken: großzügige Bildwelten, sorgfältige Typografie, eine klare Informationsarchitektur und subtile Interaktionen. Keine austauschbare Blumenladen-Vorlage.
+
+## 2. Verbindliche Projektprinzipien
+
+1. **Recherche vor Behauptung:** Nur belegte Unternehmensinformationen werden als Fakten dargestellt.
+2. **Platzhalter sichtbar kennzeichnen:** Fehlende Inhaber-, Rechts-, Kontakt- oder Betriebsdaten bleiben klar erkennbare Demo-Platzhalter. Keine erfundenen real wirkenden Identitäten, Registrierungsnummern oder Rechtsangaben.
+3. **KI-Bildwelt:** Wir erstellen eigens generierte, konsistente KI-Bilder. Sie dürfen keine realen Kunden, Mitarbeiter oder konkreten Geschäftsräume vortäuschen. KI-Bilder werden intern als solche dokumentiert; die Website darf sie nicht als authentische Aufnahmen des Ladens ausgeben.
+4. **Rechte und Rechtstexte:** Impressum, Datenschutz und Bildnachweise werden als ausdrücklich nicht veröffentlichungsreife Muster mit Platzhaltern angelegt. Vor Livegang müssen sie durch korrekte Angaben und geeignete rechtliche Prüfung ersetzt werden.
+5. **Keine erfundenen Angebote:** Preise, Liefergebiete, Öffnungszeiten, Verfügbarkeiten, Bestellmöglichkeiten und Leistungsversprechen werden nicht erfunden.
+6. **Mobile-first und barrierearm:** Gute Bedienbarkeit auf kleinen Displays, Tastaturbedienung, sichtbare Fokuszustände, ausreichende Kontraste und sinnvolle Alternativtexte.
+7. **Keine unnötigen Tracker:** Keine Marketing-Analytics, externen Karten-Embeds, Newsletter-Tools oder Drittanbieter-Skripte standardmäßig.
+8. **Qualität vor Umfang:** Jede Phase wird geprüft, bevor die nächste beginnt.
+
+## 3. Geplanter Seitenumfang
+
+### Hauptseiten
+- **Home** — Positionierung, Einstieg in die Markenwelt, ausgewählte Leistungen, Bildwelten und Kontakt-CTAs.
+- **Blumen & Sträuße** — Floristik, Blumenarrangements und individuelle Anfragen.
+- **Hochzeitsfloristik** — Brautstrauß und florale Gestaltung für Hochzeiten.
+- **Trauerfloristik** — einfühlsame florale Begleitung und Kontaktmöglichkeit.
+- **Eventfloristik** — florale Gestaltung für Veranstaltungen; konkrete Leistungen erst nach Bestätigung.
+- **Pflanzen & Accessoires** — Pflanzen, Geschenkideen, Wohn- und Lifestyle-Accessoires.
+- **Über uns** — Geschäftsidee, Haltung und Geschichte; nicht bestätigte persönliche Angaben bleiben Platzhalter oder entfallen.
+- **Kontakt** — bestätigte Adresse, bestätigte Öffnungszeiten und Kontaktwege.
+
+### Rechtliche Musterseiten
+- **Impressum (Muster)** — klar als Demo gekennzeichnet, keine erfundenen Rechtsdaten.
+- **Datenschutz (Muster)** — orientiert an tatsächlich eingebauten Funktionen; vor Veröffentlichung rechtlich vervollständigen und prüfen.
+
+Die Navigation und Seitenzahl dürfen nach technischer und inhaltlicher Prüfung angepasst werden. Keine dünnen Seiten nur für SEO erzeugen.
+
+## 4. Zuständigkeit: عربي (AI Agent)
+
+**عربي هو المسؤول عن تنفيذ كل مرحلة من مراحل المشروع.** يعمل بالترتيب المحدد في هذه الخطة، ولا ينتقل إلى المرحلة التالية قبل إتمام معايير القبول وتحديث سجل التقدم.
+
+في بداية كل مرحلة يجب على عربي:
+- مراجعة هذه الخطة وآخر تحديثات المستودع.
+- مراجعة ما تم إنجازه في المرحلة السابقة.
+- تنفيذ نطاق المرحلة فقط، مع الحفاظ على جودة ما سبق.
+- اختبار ما يمكن اختباره فعليًا.
+- تحديث هذا الملف وسجل التقدم بعد التنفيذ.
+- تسجيل العوائق والمعلومات الناقصة بوضوح بدل اختراعها.
+
+## 5. Phasen und Aufgaben
+
+### Phase 0 — Repository- und Projektgrundlage
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Repository und bestehenden Inhalt prüfen.
+- Bestehenden Stack, Build- und Deployment-Konfiguration feststellen.
+- Eine knappe technische Bestandsaufnahme dokumentieren.
+- Geeignete Architektur für eine performante Multi-Page-Website festlegen.
+- Grundstruktur, Konventionen und lokale Entwicklungsanweisungen definieren.
+- Keine bestehende funktionierende Konfiguration ohne Grund ersetzen.
+
+**Abnahmekriterien:**
+- Stack und Start-/Build-Befehle sind dokumentiert.
+- Projektstruktur ist nachvollziehbar.
+- Keine unbegründeten Framework- oder Tool-Wechsel.
+- Ausgangszustand ist getestet und festgehalten.
+
+### Phase 1 — Brand Direction und Designsystem
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Premium Editorial / Modern Botanical Boutique als Designrichtung ausarbeiten.
+- Farb-, Typografie-, Abstands-, Raster-, Radius- und Schatten-Tokens festlegen.
+- Komponentenprinzipien für Header, Navigation, Buttons, Cards, Bildmodule und Footer definieren.
+- Visuelle Referenzen aus der Recherche berücksichtigen, ohne fremde Layouts zu kopieren.
+- Responsive Verhalten für Mobil, Tablet und Desktop planen.
+
+Vorläufige Farbpalette:
+- Warm Ivory: `#F7F3EC`
+- Botanical Green: `#2F4034`
+- Ink: `#1E2420`
+- Muted Copper: `#B08D57`
+- Dusty Pink: `#D8B7AC` (sparsam als Akzent)
+
+Typografie-Richtung: ausdrucksstarke Serifenschrift für Headlines (z. B. Fraunces oder Cormorant Garamond) plus gut lesbare Sans-Serif für Fließtext (z. B. Inter oder Manrope). Lizenzen und Hosting prüfen.
+
+**Abnahmekriterien:**
+- Dokumentierte Design-Tokens.
+- Konsistente Typografieskala und Layoutregeln.
+- Mobile-, Tablet- und Desktop-Verhalten beschrieben.
+- Kontrast und Lesbarkeit geprüft.
+
+### Phase 2 — KI-Bildproduktion und Asset-Bibliothek
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Einheitliche Art Direction für alle KI-Bilder definieren.
+- Bildmotive für Hero, Blumen, Hochzeit, Trauer, Events, Pflanzen und Accessoires planen.
+- KI-Bilder mit konsistentem Licht, Farbcharakter und fotografischem Stil erstellen.
+- Geeignete Zuschnitte und responsive Varianten vorbereiten.
+- Assets sinnvoll benennen und Metadaten/Alt-Texte dokumentieren.
+- Keine KI-Bilder als echte Laden-, Team- oder Kundenfotos ausgeben.
+- Bildgrößen optimieren und moderne Formate wie WebP/AVIF verwenden, soweit der Stack es unterstützt.
+
+**Abnahmekriterien:**
+- Benötigte Motive für alle geplanten Seiten vorhanden.
+- Bildwelt wirkt konsistent und hochwertig.
+- Keine erkennbaren Artefakte oder irreführenden dokumentarischen Behauptungen.
+- Bilder sind optimiert und mit sinnvollen Alternativtexten versehen.
+
+### Phase 3 — Informationsarchitektur und Inhalte
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Seitenstruktur und Navigation finalisieren.
+- Deutsche Website-Texte erstellen: warm, klar, hochwertig, natürlich und ohne übertriebene Werbeversprechen.
+- Recherchierte, belegte Leistungen verwenden.
+- Unbestätigte Details vermeiden oder als interne Platzhalter markieren.
+- Kontakt- und Anfrage-CTAs definieren.
+- SEO-Titel, Meta-Descriptions, Überschriftenhierarchie und interne Verlinkung vorbereiten.
+
+**Abnahmekriterien:**
+- Jede Seite hat einen klaren Zweck und eine nachvollziehbare Nutzerführung.
+- Keine erfundenen Preise, Rezensionen, Öffnungszeiten oder Serviceversprechen.
+- Deutsche Texte sind sprachlich geprüft.
+- CTA-Ziele sind funktionsfähig oder ausdrücklich als Demo gekennzeichnet.
+
+### Phase 4 — Umsetzung der gemeinsamen Komponenten
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Responsive Header und Navigation inklusive Mobile-Menü bauen.
+- Footer mit Navigation und Kontaktinformationen bauen.
+- Buttons, Cards, Bildmodule, Breadcrumbs und wiederverwendbare Layoutbereiche implementieren.
+- Hover-, Fokus- und aktive Zustände ausarbeiten.
+- Semantisches HTML und zugängliche Interaktionen sicherstellen.
+
+**Abnahmekriterien:**
+- Komponenten funktionieren auf Mobil und Desktop.
+- Tastaturbedienung und Fokuszustände funktionieren.
+- Keine Console-Fehler.
+- Wiederverwendbare Komponenten statt unnötiger Duplikate.
+
+### Phase 5 — Homepage
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Hochwertigen Hero mit eigener KI-Bildwelt erstellen.
+- Positionierung und wichtigste Leistungen sichtbar machen.
+- Editoriale Bild-/Text-Kompositionen und ausgewählte Kategorien integrieren.
+- Vertrauens- und Kontaktbereiche gestalten, ohne unbelegte Bewertungen oder Fakten.
+- Klare CTAs: Kontakt aufnehmen, anrufen (nur nach Bestätigung der Nummer), Route öffnen.
+- Mobile Layout und Ladeverhalten optimieren.
+
+**Abnahmekriterien:**
+- Homepage vermittelt innerhalb weniger Sekunden Angebot und Charakter.
+- CTA-Links funktionieren.
+- Keine Layoutfehler bei schmalen Viewports.
+- Bilder und Schriften sind performant eingebunden.
+
+### Phase 6 — Unterseiten
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Blumen & Sträuße
+- Hochzeitsfloristik
+- Trauerfloristik
+- Eventfloristik
+- Pflanzen & Accessoires
+- Über uns
+- Kontakt
+
+Jede Seite bekommt einen eigenen Einstieg und passende Bildmotive, bleibt aber klar Teil desselben Designsystems. Inhalte für nicht bestätigte Leistungen werden nicht als Tatsache dargestellt.
+
+**Abnahmekriterien:**
+- Alle freigegebenen Seiten sind erreichbar und intern verlinkt.
+- Jede Seite hat individuelle, relevante Inhalte.
+- Keine leeren oder nur duplizierten SEO-Seiten.
+- Kontaktwege und CTAs sind nachvollziehbar.
+
+### Phase 7 — Rechtliche Muster, Datenschutz und Vertrauen
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Impressum- und Datenschutz-Muster mit klar sichtbaren Demo-Hinweisen erstellen.
+- Platzhalter für unbekannte gesetzlich relevante Angaben nutzen.
+- Tatsächlich eingesetzte Formulare, Hosting, Fonts und externe Ressourcen dokumentieren.
+- Bild- und Asset-Nachweise vorbereiten.
+- Keine nicht benötigten Cookies/Tracker einbauen.
+- Externe Inhalte standardmäßig vermeiden oder erst nach geeigneter Einwilligung laden.
+
+**Abnahmekriterien:**
+- Muster sind eindeutig als nicht veröffentlichungsreif markiert.
+- Keine erfundenen Inhaber-, Register-, Steuer- oder Aufsichtsangaben.
+- Datenschutztext entspricht der implementierten Technik als Arbeitsentwurf.
+- Offene rechtliche Punkte sind in einer Launch-Checkliste aufgeführt.
+
+### Phase 8 — SEO, Performance und Accessibility
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Lokale SEO-Grundlagen für Ravensburg umsetzen.
+- Semantische Titel, Meta-Descriptions, Canonicals und Open-Graph-Daten setzen.
+- Sitemap und robots.txt erstellen, sofern passend.
+- Strukturierte Daten nur mit verifizierten Angaben verwenden.
+- Bildoptimierung, Lazy Loading und Font Loading verbessern.
+- WCAG-orientierte Accessibility-Prüfung durchführen.
+- Core Web Vitals messen und Schwachstellen beheben.
+
+Zielwerte als Qualitätsziele, keine Garantie:
+- LCP: höchstens 2,5 s
+- CLS: höchstens 0,1
+- INP: höchstens 200 ms
+
+**Abnahmekriterien:**
+- Keine kritischen Accessibility-Probleme.
+- Metadaten und technische SEO-Grundlagen vorhanden.
+- Keine strukturierten Daten mit erfundenen Geschäftsinformationen.
+- Messwerte dokumentiert und auffällige Probleme behoben.
+
+### Phase 9 — Qualitätssicherung und Launch Readiness
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Alle Seiten in aktuellen Desktop- und Mobile-Browsern prüfen.
+- Navigation, Links, Formulare und Telefonnummern testen.
+- 320–390 px und größere Viewports kontrollieren.
+- Rechtschreibung, Bilddarstellung, Ladezustände und Fehlermeldungen prüfen.
+- Build und vorhandene Tests ausführen.
+- Deployment- und Domain-Anforderungen dokumentieren.
+- Eine Liste aller vor echtem Livegang vom Inhaber zu bestätigenden Angaben erstellen.
+
+**Abnahmekriterien:**
+- Build erfolgreich.
+- Keine defekten internen Links oder offensichtlichen UI-Fehler.
+- Mobile und Desktop geprüft.
+- Offene Daten, Rechte und rechtliche Freigaben vollständig dokumentiert.
+- Kein Livegang mit Demo-Platzhaltern oder Muster-Rechtstexten.
+
+### Phase 10 — Übergabe und Präsentation
+**Verantwortlich:** عربي
+
+Aufgaben:
+- Projektstatus, Seitenübersicht und technische Entscheidungen zusammenfassen.
+- Screenshots der finalen Seiten erstellen.
+- Offene Inhaberfragen und notwendige Freigaben in einer kompakten Liste darstellen.
+- Deployment-Anleitung und Pflegehinweise dokumentieren.
+- Änderungen und Ergebnisse in diesem Roadmap-Dokument festhalten.
+
+**Abnahmekriterien:**
+- Präsentationsfähige Demo.
+- Dokumentierte offene Punkte.
+- Verständliche Übergabe.
+- Kein unberechtigter Livegang.
+
+## 6. Vorläufig bestätigte Geschäftsdaten
+
+Diese Angaben stammen aus der bisherigen Recherche und müssen vor Veröffentlichung nochmals vom Inhaber bestätigt werden:
+
+| Feld | Vorläufiger Wert | Status |
+|---|---|---|
+| Geschäftsname | Die Wunderkammer | Recherche |
+| Adresse | Roßbachstraße 1, 88212 Ravensburg | offizielle Website recherchiert |
+| Website | https://www.wunderkammer6.com/ | gefunden |
+| Telefon | +49 173 974 17 96 | externe Fundstelle; Inhaberbestätigung ausstehend |
+| E-Mail | info@wunderkammer6.com | aus Recherche-Briefing; Bestätigung ausstehend |
+| Öffnungszeiten | Di–Fr 09:00–17:00, Sa 09:00–13:00, Mo geschlossen | offizielle Website recherchiert; erneut bestätigen |
+| Sonntag | nicht angegeben | offen |
+| Rechtlicher Betreiber | nicht bestätigt | Platzhalter |
+| Rechtsform / Register / USt-ID | nicht bestätigt | Platzhalter |
+
+## 7. Inhaltlich recherchierte Angebote
+
+Als recherchierte Angebotsbereiche wurden identifiziert:
+- Floristische Dekorationen und individuelle Blumenarrangements.
+- Hochzeitsfloristik einschließlich Brautstrauß und floraler Gestaltung.
+- Trauerfloristik.
+- Eventfloristik; konkrete Pakete und Details sind offen.
+- Pflanzen, Dekoaccessoires und ausgewählte Lifestyle-/Geschenkartikel.
+- Biotees der Marke OrTea wurden auf der bisherigen Website erwähnt; aktuelle Verfügbarkeit bestätigen.
+
+**Nicht ohne Bestätigung behaupten:** Lieferung, Online-Shop, verbindliche Online-Bestellung, feste Preise, Same-Day-Service, Workshops, Abonnements, Öffnungszeiten am Sonntag oder ein bestimmtes Sortiment auf Lager.
+
+## 8. Kontakt- und Conversion-Konzept
+
+Primäre Ziele:
+- Kontaktanfrage senden.
+- Geschäft anrufen (nach Bestätigung der Telefonnummer).
+- Route zum Geschäft öffnen.
+
+Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funktionsfähigem Empfänger eingebaut werden. WhatsApp nur nach Bestätigung eines offiziellen Geschäftskontos.
+
+## 9. Launch-Blocker — vor Veröffentlichung zwingend klären
+
+- Vollständiger rechtlicher Name des Betreibers und Rechtsform.
+- Vollständige Impressumsangaben und verantwortliche Kontaktperson.
+- Telefonnummer und E-Mail-Adresse bestätigen.
+- Öffnungszeiten einschließlich Feiertagen bestätigen.
+- Tatsächlich angebotene Leistungen und aktuelle Sortimente bestätigen.
+- Liefer- und Bestellmöglichkeiten, falls vorhanden, samt Bedingungen bestätigen.
+- Nutzungsrechte für Logos, Marken und vom Inhaber bereitgestellte Fotos klären.
+- KI-Bilder und Demo-Texte nicht als echte Dokumentation ausgeben.
+- Datenschutz und Impressum final vervollständigen und prüfen lassen.
+- Domain-, Hosting- und Deployment-Verantwortung festlegen.
+
+## 10. Fortschrittsprotokoll
+
+| Phase | Status | Ergebnis / Commit | Nächster Schritt |
+|---|---|---|---|
+| Roadmap | In Arbeit | Initiale Projektplanung | Repository-Basis prüfen |
+| 0 — Projektgrundlage | Offen | — | عربي prüft Repository und Stack |
+| 1 — Designsystem | Offen | — | Nach Phase 0 |
+| 2 — KI-Bildproduktion | Offen | — | Art Direction festlegen |
+| 3 — Inhalte & IA | Offen | — | Seiten und deutsche Texte |
+| 4 — Komponenten | Offen | — | Gemeinsame UI bauen |
+| 5 — Homepage | Offen | — | Homepage implementieren |
+| 6 — Unterseiten | Offen | — | Sieben Unterseiten |
+| 7 — Rechtliche Muster | Offen | — | Demo-Muster und Platzhalter |
+| 8 — SEO / A11y / Performance | Offen | — | Audit und Optimierung |
+| 9 — QA | Offen | — | Browser- und Buildtests |
+| 10 — Übergabe | Offen | — | Demo und Launch-Checkliste |
+
+**Regel für Statusänderungen:** Eine Phase wird erst dann auf „Abgeschlossen“ gesetzt, wenn ihre Abnahmekriterien erfüllt und die Ergebnisse geprüft sind. عربي aktualisiert dieses Protokoll nach jedem abgeschlossenen Arbeitsschritt.
