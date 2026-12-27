@@ -120,6 +120,8 @@ Aufgaben:
 ### Phase 3 — Informationsarchitektur und Inhalte
 **Verantwortlich:** عربي
 
+**Status: Abgeschlossen (27.12.2026)** — siehe Abschnitt 14.
+
 Aufgaben:
 - Seitenstruktur und Navigation finalisieren.
 - Deutsche Website-Texte erstellen: warm, klar, hochwertig, natürlich und ohne übertriebene Werbeversprechen.
@@ -320,7 +322,7 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | 0 — Projektgrundlage | Abgeschlossen | `eda983786853f48337e57f0e3b7d97bfd4a6d569` | Phase 1 nach Review |
 | 1 — Designsystem | Abgeschlossen | `cb179cae9e77c5d9c393afc12cfe8f6c84bfa908` | Phase 2 nach Review |
 | 2 — KI-Bildproduktion | Abgeschlossen | 16 KI-Bilder, `docs/IMAGE-ASSETS.md`; Cloudflare-Static-Assets-Fix | Phase 3 nach Review |
-| 3 — Inhalte & IA | Offen | — | Seiten und deutsche Texte |
+| 3 — Inhalte & IA | Abgeschlossen | IA, deutsche Texte, SEO-Strategie, Content-Verification (Docs) | Phase 4 nach Review |
 | 4 — Komponenten | Offen | — | Gemeinsame UI bauen |
 | 5 — Homepage | Offen | — | Homepage implementieren |
 | 6 — Unterseiten | Offen | — | Sieben Unterseiten |
@@ -517,3 +519,40 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
   Pflanzen & Accessoires 3, Atmosphäre 2), WebP in SVG-Containern,
   dokumentiert in `docs/IMAGE-ASSETS.md`. Keine Seiten/Komponenten
   gebaut, Phase 3 nicht begonnen.
+
+## 14. Phase 3 — Ergebnis (27.12.2026)
+
+- Informationsarchitektur finalisiert: 8 Hauptseiten (Home, Blumen &
+  Sträuße, Hochzeitsfloristik, Trauerfloristik, Eventfloristik, Pflanzen &
+  Accessoires, Über uns, Kontakt) plus Impressum/Datenschutz als Muster.
+  Bewusst keine Galerie-, Shop- oder Geschenke-Einzelseite (Begründung in
+  `docs/INFORMATION-ARCHITECTURE.md`).
+- Navigation festgelegt: flache Hauptnavigation
+  `Home · Blumen · Hochzeit · Trauer · Events · Accessoires · Über uns ·
+  Kontakt`, mobiles Sheet-Menü, Footer mit Entdecken/Kontakt/Recht.
+  User Journeys für Alltag/Geschenk, Hochzeit, Trauer, Event und
+  Entdecken dokumentiert. Keine Navigation gebaut (Phase 4).
+- Vollständige deutsche Texte für alle Seiten in
+  `docs/WEBSITE-CONTENT.md`: Hero („Jedes Stück ein Fundstück.“),
+  Bereichs-, Editorial- und Kontakt-Texte, ruhige Trauer-Sprache,
+  Über-uns ohne erfundene Geschichte/Team/Inhaber.
+- SEO-Planung in `docs/SEO-STRATEGY.md`: Search Intent, Primary/Secondary
+  Keywords (lokal Ravensburg, ohne erfundene Volumina), Titel/Meta/H1 je
+  Seite, interne Verlinkung, Local-SEO erst nach Inhaber-Bestätigung.
+- `docs/CONTENT-VERIFICATION.md`: jede Geschäftsangabe mit Quelle und
+  Status. Veröffentlichbar geplant nur Name, Adresse und Angebotsbereiche
+  allgemein; Telefon, E-Mail, Öffnungszeiten, Preise, Lieferung, Marken,
+  Bewertungen, Geschichte/Team, Social-Links, Formular und WhatsApp
+  bleiben blockiert bzw. `[ZU BESTÄTIGEN]`, bis der Inhaber bestätigt.
+- Bildzuordnung je Seite/Abschnitt inkl. Crop und deutschen Alt-Texten
+  dokumentiert; keine Bilder erstellt oder verändert. Hinweis bleibt:
+  WebP-Dateien vor Launch aus den SVG-Containern extrahieren.
+- Cloudflare: Static-Assets-Konfiguration und Dry Run aus Phase 2
+  unverändert; ein erfolgreiches Production-Deployment wird ohne
+  Dashboard-Beleg nicht behauptet.
+- Sprachprüfung: Grammatik/Rechtschreibung/Tonalität manuell geprüft,
+  Sie-Form konsistent, keine Preis-/Bewertungs-/Lieferversprechen.
+  Keine Seiten, Komponenten, Formulare oder Design-Token-Änderungen.
+- **Phase 3: Completed / Abgeschlossen.** Nächster Schritt nach Review
+  durch den Projektinhaber: **Phase 4 — Umsetzung der gemeinsamen
+  Komponenten.** Nicht vorzeitig begonnen.
