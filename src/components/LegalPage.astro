@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from './Container.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { title:string; description:string; heading:string; eyebrow:string }
+const {title,description,heading,eyebrow}=Astro.props;
+---
+<BaseLayout title={title} description={description}>
+<section class="legal-hero"><Container width="content">
+<Breadcrumbs items={[{label:'Home',href:'/'},{label:heading}]} />
+<p class="eyebrow">{eyebrow}</p>
+<h1>{heading}</h1>
+<div class="warning" role="note">
+<strong>MUSTER – NICHT VERÖFFENTLICHUNGSREIF.</strong>
+<p>Alle Platzhalter müssen vor dem Livegang durch den Verantwortlichen geprüft und ersetzt werden. Diese Demo-Seite ist keine Rechtsberatung und begründet keine Rechtskonformität.</p>
+</div>
+</Container></section>
+<section class="legal-body"><Container width="content"><div class="prose"><slot /></div></Container></section>
+</BaseLayout>
+<style>
+.legal-hero{padding-block:var(--space-6) var(--space-7)}
+.eyebrow{margin:var(--space-6) 0 0;font:700 var(--text-xs)/1.4 var(--font-ui);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-clay)}
+h1{font-size:clamp(2.15rem,6vw,4.8rem);line-height:1;margin:var(--space-3) 0 var(--space-6);overflow-wrap:break-word;hyphens:auto}
+.warning{background:var(--color-paper);border:1px solid var(--color-clay);border-left:.4rem solid var(--color-clay);border-radius:var(--radius-md);padding:var(--space-5);max-width:var(--measure)}
+.warning strong{color:var(--color-clay);letter-spacing:.02em}
+.warning p{margin:var(--space-2) 0 0}
+.legal-body{padding-bottom:var(--space-section)}
+.prose{max-width:var(--measure);font-size:var(--text-base)}
+.prose :global(h2){font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.15;margin:var(--space-8) 0 var(--space-3)}
+.prose :global(h2:first-child){margin-top:0}
+.prose :global(h3){font-size:var(--text-xl);margin:var(--space-6) 0 var(--space-2)}
+.prose :global(p),.prose :global(li){line-height:1.75;color:var(--color-text)}
+.prose :global(p){margin:0 0 var(--space-4)}
+.prose :global(ul){margin:0 0 var(--space-4);padding-left:1.35rem}
+.prose :global(li){margin-bottom:var(--space-2)}
+.prose :global(address){font-style:normal;line-height:1.75;margin-bottom:var(--space-4)}
+.prose :global(.placeholder){background:var(--color-sage);border:1px dashed var(--color-botanical);border-radius:var(--radius-sm);padding:.08em .35em;font-weight:700;overflow-wrap:anywhere}
+.prose :global(.note){background:var(--color-paper);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5)}
+.prose :global(a){font-weight:600}
+</style>

@@ -326,7 +326,7 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
 | 4 — Komponenten | Abgeschlossen | Gemeinsame UI, Header/Footer, A11y/Responsive-Tests | Phase 5 nach Review |
 | 5 — Homepage | Abgeschlossen | Editorial Homepage, A11y/Responsive-Tests | Phase 6 nach Review |
 | 6 — Unterseiten | Abgeschlossen | Sieben Unterseiten, finale Navigation, A11y/Responsive-Tests aller Seiten | Phase 7 nach Review |
-| 7 — Rechtliche Muster | Offen | — | Demo-Muster und Platzhalter |
+| 7 — Rechtliche Muster | Abgeschlossen | Impressum-/Datenschutz-Muster, Image Credits, Legal Launch Checklist | Phase 8 nach Review |
 | 8 — SEO / A11y / Performance | Offen | — | Audit und Optimierung |
 | 9 — QA | Offen | — | Browser- und Buildtests |
 | 10 — Übergabe | Offen | — | Demo und Launch-Checkliste |
@@ -662,3 +662,59 @@ Ein Kontaktformular darf erst mit klar dokumentierter Datenverarbeitung und funk
   nicht begonnen; nächster Schritt erst nach Review durch den
   Projektinhaber. Offen bleiben alle Inhaber-Bestätigungen aus
   `docs/CONTENT-VERIFICATION.md`.
+
+## 18. Phase 7 — Ergebnis (27.12.2026)
+
+- Rechtliche Musterseiten umgesetzt, ausdrücklich **nicht
+  veröffentlichungsreif**:
+  - `/impressum/` — Angaben gemäß § 5 DDG ausschließlich als sichtbare
+    `[PLATZHALTER – …]` (Rechtsform, Inhaber, ladungsfähige Anschrift,
+    Kontakt, Vertretung, § 18 Abs. 2 MStV, Register, USt-IdNr.,
+    Aufsicht/Berufsrecht, Verbraucherstreit), jeweils mit
+    Anwendbarkeits-Vorbehalt. Keine erfundenen Namen, Nummern oder
+    Behördenangaben. Warnhinweis „MUSTER – NICHT
+    VERÖFFENTLICHUNGSREIF“ prominent auf der Seite.
+  - `/datenschutz/` — Arbeitsentwurf auf Grundlage der tatsächlich
+    geprüften Technik: statischer Astro-Build, Cloudflare Workers
+    Static Assets, keine Formulare/Konten/Shop, keine Analyse/Tracker,
+    keine Cookies, kein Local/Session Storage, keine externen
+    Font-Requests (nur System-Fallbacks), lokale Bilder, einziges
+    lokales Skript für die mobile Navigation, Google-Maps-Routenlink
+    nur per Klick ohne Embed/Preload. Verantwortlicher,
+    Hosting-Vertragspartner, DPA, Drittlandübermittlung und
+    Log-Speicherdauer bleiben sichtbare Platzhalter; keine pauschalen
+    Cloudflare-/Drittland-Behauptungen.
+- Gemeinsame Komponente `src/components/LegalPage.astro` (ruhiges
+  Editorial-Layout, Breadcrumbs, Warnhinweis, Platzhalter-Hervorhebung)
+  im bestehenden Designsystem; keine neuen Farben oder Tokens.
+- Footer verlinkt jetzt echt auf `/impressum/` und `/datenschutz/`
+  (weiterhin als „(Muster)“ gekennzeichnet); Demo-Hinweis bleibt.
+  Kein Cookie-Banner, keine Tracker, keine Embeds, kein Formular
+  hinzugefügt. `noindex, nofollow` bleibt auf allen Seiten.
+- Neue Dokumentation:
+  - `docs/IMAGE-CREDITS.md` — alle 16 KI-Bilder mit Datei, Verwendung,
+    Quelle und Rechte-Status „offen“; keine bestätigte kommerzielle
+    Lizenz dokumentiert, Prüfung vor Launch erforderlich.
+  - `docs/LEGAL-LAUNCH-CHECKLIST.md` — Tabelle Bereich / benötigte
+    Information / Status / Verantwortlich mit getrennten Status
+    „Technisch geprüft“, „Vom Inhaber bestätigt“, „Rechtlich geprüft“,
+    „Noch offen“ sowie Launch-Blocker-Liste.
+- Tests: `npm ci` erfolgreich (324 Pakete), `npm run check`
+  0 Fehler/0 Warnungen/0 Hinweise, `npm run build` erfolgreich
+  (11 Seiten inkl. 404). Playwright/Chromium auf allen 10 Routen ×
+  320/375/390/768/1024/1440 px: Overflow 0, keine Console-Fehler,
+  genau ein H1, `noindex, nofollow` vorhanden, Footer-Rechtslinks auf
+  jeder Seite. Interne Link-Validierung: alle 10 Ziele 200.
+  axe WCAG 2.2 AA auf `/impressum/`, `/datenschutz/` und `/`:
+  0 Verletzungen. Screenshots Desktop/Mobil visuell geprüft
+  (Datenschutz-H1 auf Mobil angepasst).
+- Platzhalter-Zählung im Build: Impressum 14, Datenschutz 12 sichtbare
+  `[PLATZHALTER …]`-Stellen; keine versteckten oder real wirkenden
+  Ersatzdaten.
+- Cloudflare Static Assets unverändert; kein SSR/KV/Images-Binding.
+- **Phase 7: Completed / Abgeschlossen** als Muster-Phase. Das ist
+  keine Rechtskonformität: alle Launch-Blocker aus
+  `docs/LEGAL-LAUNCH-CHECKLIST.md` (Inhaber-Identität, Anschrift,
+  Kontakt, Hosting-Vertrag/DPA, Bildrechte, Domain, Rechtsprüfung)
+  bleiben offen. Phase 8 nicht begonnen; nächster Schritt erst nach
+  Review durch den Projektinhaber.
